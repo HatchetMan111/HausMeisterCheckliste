@@ -3,30 +3,113 @@
   "source": "placeholder",
   "note": "Platzhalter-Aufgabenbibliothek auf Basis allgemein anerkannter Wartungsempfehlungen. Vor dem ersten produktiven Einsatz durch echte Checklisten-Inhalte ersetzen (scripts/import_checklist.py, Matching ueber slug).",
   "areas": [
-    { "slug": "haus", "name": "Haus" },
-    { "slug": "hof", "name": "Hof" },
-    { "slug": "technik", "name": "Technik" },
-    { "slug": "garten", "name": "Garten" },
-    { "slug": "sicherheit", "name": "Sicherheit" }
+    {
+      "slug": "haus",
+      "name": "Haus"
+    },
+    {
+      "slug": "hof",
+      "name": "Hof"
+    },
+    {
+      "slug": "technik",
+      "name": "Technik"
+    },
+    {
+      "slug": "garten",
+      "name": "Garten"
+    },
+    {
+      "slug": "sicherheit",
+      "name": "Sicherheit"
+    }
   ],
   "categories": [
-    { "slug": "dach", "name": "Dach", "area": "haus" },
-    { "slug": "fassade", "name": "Fassade", "area": "haus" },
-    { "slug": "fenster", "name": "Fenster", "area": "haus" },
-    { "slug": "heizung", "name": "Heizung", "area": "technik" },
-    { "slug": "wasser", "name": "Wasser", "area": "technik" },
-    { "slug": "elektro", "name": "Elektro", "area": "technik" },
-    { "slug": "entwaesserung", "name": "Entwaesserung", "area": "hof" },
-    { "slug": "wege", "name": "Wege und Plaetze", "area": "hof" },
-    { "slug": "tore", "name": "Tore und Tueren", "area": "hof" },
-    { "slug": "rasen", "name": "Rasen", "area": "garten" },
-    { "slug": "hecke", "name": "Hecke und Gehoelze", "area": "garten" },
-    { "slug": "bewaesserung", "name": "Bewaesserung", "area": "garten" },
-    { "slug": "geraete", "name": "Geraete", "area": "garten" },
-    { "slug": "rauchmelder", "name": "Rauchmelder", "area": "sicherheit" },
-    { "slug": "feuerloescher", "name": "Feuerloescher", "area": "sicherheit" },
-    { "slug": "beleuchtung", "name": "Beleuchtung", "area": "sicherheit" },
-    { "slug": "notfall", "name": "Notfallvorsorge", "area": "sicherheit" }
+    {
+      "slug": "dach",
+      "name": "Dach",
+      "area": "haus"
+    },
+    {
+      "slug": "fassade",
+      "name": "Fassade",
+      "area": "haus"
+    },
+    {
+      "slug": "fenster",
+      "name": "Fenster",
+      "area": "haus"
+    },
+    {
+      "slug": "heizung",
+      "name": "Heizung",
+      "area": "technik"
+    },
+    {
+      "slug": "wasser",
+      "name": "Wasser",
+      "area": "technik"
+    },
+    {
+      "slug": "elektro",
+      "name": "Elektro",
+      "area": "technik"
+    },
+    {
+      "slug": "entwaesserung",
+      "name": "Entwaesserung",
+      "area": "hof"
+    },
+    {
+      "slug": "wege",
+      "name": "Wege und Plaetze",
+      "area": "hof"
+    },
+    {
+      "slug": "tore",
+      "name": "Tore und Tueren",
+      "area": "hof"
+    },
+    {
+      "slug": "rasen",
+      "name": "Rasen",
+      "area": "garten"
+    },
+    {
+      "slug": "hecke",
+      "name": "Hecke und Gehoelze",
+      "area": "garten"
+    },
+    {
+      "slug": "bewaesserung",
+      "name": "Bewaesserung",
+      "area": "garten"
+    },
+    {
+      "slug": "geraete",
+      "name": "Geraete",
+      "area": "garten"
+    },
+    {
+      "slug": "rauchmelder",
+      "name": "Rauchmelder",
+      "area": "sicherheit"
+    },
+    {
+      "slug": "feuerloescher",
+      "name": "Feuerloescher",
+      "area": "sicherheit"
+    },
+    {
+      "slug": "beleuchtung",
+      "name": "Beleuchtung",
+      "area": "sicherheit"
+    },
+    {
+      "slug": "notfall",
+      "name": "Notfallvorsorge",
+      "area": "sicherheit"
+    }
   ],
   "tasks": [
     {
@@ -40,7 +123,8 @@
       "window_start_month": 10,
       "window_end_month": 11,
       "estimated_minutes": 90,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Dachrinnen und Fallrohre von Laub und Schmutz befreien.\n2. Abläufe mit Wasser auf Durchfluss prüfen.\n3. Halterungen und Rinnen auf Schäden kontrollieren."
     },
     {
       "slug": "dach-zustand-pruefen",
@@ -53,7 +137,8 @@
       "window_start_month": 4,
       "window_end_month": 5,
       "estimated_minutes": 60,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Ziegel, Abdichtungen und Anschlüsse von außen mit Fernglas oder Leiter sichten.\n2. Schäden fotografieren und dokumentieren.\n3. Bei größeren Schäden Dachdecker beauftragen."
     },
     {
       "slug": "fassade-risse-pruefen",
@@ -66,7 +151,8 @@
       "window_start_month": 4,
       "window_end_month": 6,
       "estimated_minutes": 60,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Putz, Fugen und Anschlüsse kontrollieren.\n2. Risse und Ausblühungen dokumentieren.\n3. Größere Schäden durch Fachbetrieb beurteilen lassen."
     },
     {
       "slug": "fenster-abdichtung-pruefen",
@@ -79,7 +165,8 @@
       "window_start_month": 9,
       "window_end_month": 10,
       "estimated_minutes": 60,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Anschlussfugen und Silikonfugen auf Undichtigkeiten prüfen.\n2. Verschmutzte oder beschädigte Fugenstellen markieren.\n3. Schadhafte Fugen erneuern und aushärten lassen."
     },
     {
       "slug": "fenster-gummidichtungen-pflegen",
@@ -89,9 +176,13 @@
       "category": "fenster",
       "priority": "normal",
       "schedule_type": "annual_repeat",
-      "repeat_months": [4, 10],
+      "repeat_months": [
+        4,
+        10
+      ],
       "estimated_minutes": 45,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Dichtungen reinigen und trocknen lassen.\n2. Mit geeignetem Pflegemittel behandeln, um Aushärten zu verhindern.\n3. Beschädigte Dichtungen austauschen."
     },
     {
       "slug": "rollo-gurte-pruefen",
@@ -101,9 +192,12 @@
       "category": "fenster",
       "priority": "low",
       "schedule_type": "annual_repeat",
-      "repeat_months": [3],
+      "repeat_months": [
+        3
+      ],
       "estimated_minutes": 20,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Gurte auf Verschleiß und Risse prüfen.\n2. Rolllauf und Rastpunkte testen.\n3. Defekte Gurte oder Beschläge austauschen."
     },
     {
       "slug": "keller-feuchtigkeit-pruefen",
@@ -113,9 +207,13 @@
       "category": "wasser",
       "priority": "normal",
       "schedule_type": "annual_repeat",
-      "repeat_months": [2, 8],
+      "repeat_months": [
+        2,
+        8
+      ],
       "estimated_minutes": 30,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Wände, Böden und Lagerflächen auf Feuchtigkeit und Schimmel prüfen.\n2. Lüftungsverhalten und Abläufe kontrollieren.\n3. Feuchte Stellen dokumentieren und Ursache klären."
     },
     {
       "slug": "heizung-wasserdruck-pruefen",
@@ -125,9 +223,15 @@
       "category": "heizung",
       "priority": "normal",
       "schedule_type": "annual_repeat",
-      "repeat_months": [1, 4, 7, 10],
+      "repeat_months": [
+        1,
+        4,
+        7,
+        10
+      ],
       "estimated_minutes": 10,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Manometer der Heizanlage ablesen (typisch 1–2 bar).\n2. Bei zu niedrigem Druck Wasser nachfüllen.\n3. Abweichungen dokumentieren und Ursache prüfen."
     },
     {
       "slug": "heizkoerper-entlueften",
@@ -140,7 +244,8 @@
       "window_start_month": 9,
       "window_end_month": 10,
       "estimated_minutes": 45,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Entlüftungsventil an jedem Heizkörper öffnen, bis Wasser austritt.\n2. Ventil schließen und Anlagendruck prüfen.\n3. Bei Bedarf Wasser nachfüllen."
     },
     {
       "slug": "thermostatventile-pruefen",
@@ -150,9 +255,12 @@
       "category": "heizung",
       "priority": "low",
       "schedule_type": "annual_repeat",
-      "repeat_months": [10],
+      "repeat_months": [
+        10
+      ],
       "estimated_minutes": 20,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Ventilstift auf Beweglichkeit prüfen.\n2. Einstellungen auf die Saison abstimmen.\n3. Festsitzende Ventile vorsichtig lösen oder ersetzen."
     },
     {
       "slug": "lueftungsfilter-wechseln",
@@ -162,9 +270,15 @@
       "category": "heizung",
       "priority": "high",
       "schedule_type": "annual_repeat",
-      "repeat_months": [1, 4, 7, 10],
+      "repeat_months": [
+        1,
+        4,
+        7,
+        10
+      ],
       "estimated_minutes": 30,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Lüftungsanlage ausschalten und Filterfach öffnen.\n2. Außen- und Innenfilter gegen neue passende Filter tauschen.\n3. Kondensatablauf prüfen und Anlage wieder starten."
     },
     {
       "slug": "flusensiebe-reinigen",
@@ -174,9 +288,15 @@
       "category": "wasser",
       "priority": "normal",
       "schedule_type": "annual_repeat",
-      "repeat_months": [1, 4, 7, 10],
+      "repeat_months": [
+        1,
+        4,
+        7,
+        10
+      ],
       "estimated_minutes": 20,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Flusensieb der Waschmaschine öffnen und reinigen.\n2. Flusenfilter des Trockners leeren und reinigen.\n3. Zulaufsieb kontrollieren und alles dicht verschließen."
     },
     {
       "slug": "fehlerschutzschalter-pruefen",
@@ -186,9 +306,13 @@
       "category": "elektro",
       "priority": "high",
       "schedule_type": "annual_repeat",
-      "repeat_months": [1, 7],
+      "repeat_months": [
+        1,
+        7
+      ],
       "estimated_minutes": 10,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Prüftaste im Sicherungskasten betätigen.\n2. Auslösung beobachten und Schalter zurückstellen.\n3. Bei Nichtauslösung Elektrofachbetrieb informieren."
     },
     {
       "slug": "hofablaeufe-gullys-reinigen",
@@ -198,9 +322,13 @@
       "category": "entwaesserung",
       "priority": "high",
       "schedule_type": "annual_repeat",
-      "repeat_months": [3, 10],
+      "repeat_months": [
+        3,
+        10
+      ],
       "estimated_minutes": 45,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Roste abheben und Laub sowie Schmutz entfernen.\n2. Ablauf mit Wasser auf Durchfluss prüfen.\n3. Roste wieder einsetzen."
     },
     {
       "slug": "wege-schaden-pruefen",
@@ -213,7 +341,8 @@
       "window_start_month": 3,
       "window_end_month": 4,
       "estimated_minutes": 45,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Pflaster und Platten auf Frostschäden, Setzungen und Stolperkanten prüfen.\n2. Schadhafte Stellen markieren.\n3. Fugen nachziehen und lose Platten neu setzen."
     },
     {
       "slug": "tore-scharniere-pflegen",
@@ -223,9 +352,13 @@
       "category": "tore",
       "priority": "low",
       "schedule_type": "annual_repeat",
-      "repeat_months": [4, 10],
+      "repeat_months": [
+        4,
+        10
+      ],
       "estimated_minutes": 30,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Scharniere, Schließbleche und Schrauben prüfen.\n2. Bewegliche Teile ölen und nachziehen.\n3. Tor mehrfach öffnen und schließen."
     },
     {
       "slug": "rasen-vertikutieren",
@@ -235,9 +368,13 @@
       "category": "rasen",
       "priority": "normal",
       "schedule_type": "annual_repeat",
-      "repeat_months": [4, 9],
+      "repeat_months": [
+        4,
+        9
+      ],
       "estimated_minutes": 120,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Rasen vertikutieren bzw. lüften.\n2. Kahle Stellen nachsäen.\n3. Rasen düngen und wässern."
     },
     {
       "slug": "rasenpflege-start",
@@ -250,7 +387,8 @@
       "window_start_month": 3,
       "window_end_month": 5,
       "estimated_minutes": 60,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Bei trockener Witterung den ersten Schnitt durchführen.\n2. Mähmesser auf Schärfe prüfen.\n3. Randkanten säubern."
     },
     {
       "slug": "hecke-rückschnitt",
@@ -263,7 +401,8 @@
       "window_start_month": 9,
       "window_end_month": 10,
       "estimated_minutes": 120,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Außerhalb der Brutzeit (nach Ende August) stark zurückschneiden.\n2. Vorher auf Vogelnester kontrollieren.\n3. Schnittgut abtransportieren."
     },
     {
       "slug": "hecke-formschnitt",
@@ -273,9 +412,12 @@
       "category": "hecke",
       "priority": "low",
       "schedule_type": "annual_repeat",
-      "repeat_months": [6],
+      "repeat_months": [
+        6
+      ],
       "estimated_minutes": 60,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Leichten Formschnitt an jungen Trieben durchführen.\n2. Vorher auf Vogelbrut prüfen.\n3. Schnittgut entfernen."
     },
     {
       "slug": "bewaesserung-inbetriebnahme",
@@ -288,7 +430,8 @@
       "window_start_month": 3,
       "window_end_month": 4,
       "estimated_minutes": 60,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Wasserzufuhr öffnen und Tropfkreislauf auf Dichtigkeit prüfen.\n2. Ventile kontrollieren.\n3. Steuerung programmieren und Testlauf starten."
     },
     {
       "slug": "bewaesserung-winterfest",
@@ -301,7 +444,8 @@
       "window_start_month": 10,
       "window_end_month": 11,
       "estimated_minutes": 45,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Wasser abstellen und Leitungen entleeren bzw. ausblasen.\n2. Ventile und Zähler schützen.\n3. Steuerung frostfrei lagern."
     },
     {
       "slug": "gartengeraete-saisonvorbereitung",
@@ -314,7 +458,8 @@
       "window_start_month": 2,
       "window_end_month": 3,
       "estimated_minutes": 60,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Messer schärfen.\n2. Öl- und Luftfilter prüfen.\n3. Zündkerze und Kraftstofflage kontrollieren."
     },
     {
       "slug": "gartengeraete-winterfest",
@@ -327,7 +472,8 @@
       "window_start_month": 10,
       "window_end_month": 11,
       "estimated_minutes": 45,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Kraftstoff ablassen oder Stabilisator zugeben.\n2. Geräte reinigen.\n3. Akkus frostfrei lagern."
     },
     {
       "slug": "kompost-umsetzen",
@@ -337,9 +483,13 @@
       "category": "geraete",
       "priority": "low",
       "schedule_type": "annual_repeat",
-      "repeat_months": [3, 9],
+      "repeat_months": [
+        3,
+        9
+      ],
       "estimated_minutes": 45,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Kompost umschichten.\n2. Feuchtigkeit und Zersetzung prüfen.\n3. Fertigen Kompost entnehmen."
     },
     {
       "slug": "rauchmelder-funktionstest",
@@ -349,9 +499,15 @@
       "category": "rauchmelder",
       "priority": "high",
       "schedule_type": "annual_repeat",
-      "repeat_months": [1, 4, 7, 10],
+      "repeat_months": [
+        1,
+        4,
+        7,
+        10
+      ],
       "estimated_minutes": 15,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Testtaste jedes Melders betätigen.\n2. Alarmsignal und LED prüfen.\n3. Montagesitz kontrollieren."
     },
     {
       "slug": "rauchmelder-batterien",
@@ -361,9 +517,12 @@
       "category": "rauchmelder",
       "priority": "normal",
       "schedule_type": "annual_repeat",
-      "repeat_months": [10],
+      "repeat_months": [
+        10
+      ],
       "estimated_minutes": 30,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Batterien nach Herstellerangabe wechseln.\n2. Bei 10-Jahres-Meldern Restlaufzeit prüfen.\n3. Testtaste nach dem Wechsel drücken."
     },
     {
       "slug": "rauchmelder-alter-prüfen",
@@ -376,7 +535,8 @@
       "window_start_month": 1,
       "window_end_month": 2,
       "estimated_minutes": 15,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Herstellungs- und Wechseldatum notieren.\n2. Melder nach Herstellerangabe (meist 10 Jahre) ersetzen.\n3. Austauschdatum dokumentieren."
     },
     {
       "slug": "feuerloescher-sichtpruefung",
@@ -386,9 +546,13 @@
       "category": "feuerloescher",
       "priority": "high",
       "schedule_type": "annual_repeat",
-      "repeat_months": [1, 7],
+      "repeat_months": [
+        1,
+        7
+      ],
       "estimated_minutes": 15,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Manometerdruck im grünen Bereich prüfen.\n2. Versiegelung auf Unversehrtheit kontrollieren.\n3. Zugang und Lagerung prüfen."
     },
     {
       "slug": "feuerloescher-fachwartung",
@@ -400,7 +564,8 @@
       "schedule_type": "interval_days",
       "interval_days": 730,
       "estimated_minutes": 60,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Fachbetrieb mit der Wartung beauftragen (alle 2 Jahre).\n2. Wartung durchführen lassen.\n3. Nachweis ablegen."
     },
     {
       "slug": "co-melder-test",
@@ -410,9 +575,13 @@
       "category": "rauchmelder",
       "priority": "high",
       "schedule_type": "annual_repeat",
-      "repeat_months": [1, 7],
+      "repeat_months": [
+        1,
+        7
+      ],
       "estimated_minutes": 10,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Testtaste betätigen und Alarmton prüfen.\n2. Alter und Batterie prüfen.\n3. Position nahe Wärmeerzeugern kontrollieren."
     },
     {
       "slug": "aussenbeleuchtung-pruefen",
@@ -425,7 +594,8 @@
       "window_start_month": 10,
       "window_end_month": 11,
       "estimated_minutes": 30,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Leuchtmittel auf Funktion prüfen.\n2. Bewegungsmelder und Zeitschaltungen testen.\n3. Im Winter Gehweg und Zugang eisfrei halten."
     },
     {
       "slug": "erste-hilfe-prüfen",
@@ -435,9 +605,12 @@
       "category": "notfall",
       "priority": "normal",
       "schedule_type": "annual_repeat",
-      "repeat_months": [1],
+      "repeat_months": [
+        1
+      ],
       "estimated_minutes": 15,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Verbandkasten auf Vollständigkeit prüfen.\n2. Verfallsdaten kontrollieren.\n3. Fehlendes ergänzen."
     },
     {
       "slug": "notfallplan-aktualisieren",
@@ -450,7 +623,8 @@
       "window_start_month": 1,
       "window_end_month": 2,
       "estimated_minutes": 20,
-      "source": "placeholder"
+      "source": "placeholder",
+      "guide": "1. Notfallnummern prüfen und aktualisieren.\n2. Abschaltstellen für Wasser, Strom und Gas kontrollieren.\n3. Wichtige Dokumente aktuell halten."
     }
   ]
 }

@@ -123,7 +123,12 @@ def test_jahresplan_library_without_duplicates(db):
     titles = collections.Counter(t["title"].lower().strip() for t in tasks)
     dupes = [t for t, c in titles.items() if c > 1]
     assert not dupes, f"Doppelte Titel: {dupes}"
-    assert len(tasks) == 156
+    assert len(tasks) == 158
+    assert all(t.get("guide") for t in tasks), "Jede Aufgabe braucht eine Kurzanleitung"
+    auto = {t["slug"] for t in tasks if t["area"] == "auto"}
+    assert {"auto-oelwechsel", "auto-batterie-winter-check"} <= auto
+    water = next(t for t in tasks if t["slug"] == "wasserfilter-hausanlage")
+    assert "Wasserfilter" in water["title"] and water.get("guide")
 
 
 def test_import_deactivate_keeps_user_tasks(db):

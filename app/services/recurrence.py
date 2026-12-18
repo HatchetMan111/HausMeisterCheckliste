@@ -67,6 +67,9 @@ def validate_schedule(data: dict) -> list[str]:
             errors.append("annual_repeat erfordert repeat_months (Liste 1–12).")
         elif not all(1 <= m <= 12 for m in months):
             errors.append("repeat_months muss Werte zwischen 1 und 12 enthalten.")
+        repeat_day = data.get("repeat_day")
+        if repeat_day is not None and not 1 <= int(repeat_day) <= 31:
+            errors.append("repeat_day muss zwischen 1 und 31 liegen.")
     return errors
 
 

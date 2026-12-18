@@ -3,7 +3,7 @@ from __future__ import annotations
 import base64
 import json
 import smtplib
-from datetime import date
+from datetime import date, timedelta
 from email.message import EmailMessage
 
 from sqlalchemy.orm import Session
@@ -49,9 +49,13 @@ def set_channel(db: Session, channel: str, enabled: bool) -> None:
 
 
 def get_smtp_config(db: Session) -> dict:
+    try:
+        port = int(get_setting(db, "smtp_port") or "587")
+    except (TypeError, ValueError):
+        port = 587
     return {
         "host": get_setting(db, "smtp_host") or "",
-        "port": int(get_setting(db, "smtp_port") or "587"),
+        "port": port,
         "security": get_setting(db, "smtp_security") or "starttls",
         "user": get_setting(db, "smtp_user") or "",
         "password": crypto.decrypt(get_setting(db, "smtp_password") or ""),
@@ -84,10 +88,21 @@ def send_email(cfg: dict, subject: str, body: str) -> None:
             smtp.send_message(msg)
 
 
-def due_summary_items(db: Session, today: date) -> list[dict]:
+def notify_days_ahead(db: Session) -> int:
+    try:
+        value = int(get_setting(db, "notify_days_ahead") or 7)
+    except (TypeError, ValueError):
+        value = 7
+    return min(max(value, 0), 60)
+
+
+def due_summary_items(db: Session, today: date, days_ahead: int | None = None) -> list[dict]:
     from ..models import Task, TaskInstance
     from . import recurrence
 
+    if days_ahead is None:
+        days_ahead = notify_days_ahead(db)
+    cutoff = today + timedelta(days=min(max(days_ahead, 0), 60))
     items: list[dict] = []
     rows = (
         db.query(TaskInstance)
@@ -103,6 +118,16 @@ def due_summary_items(db: Session, today: date) -> list[dict]:
                     "title": inst.task.title,
                     "status": status,
                     "due_date": inst.due_date,
+                    "days_until": (inst.due_date - today).days,
+                }
+            )
+        elif status == "upcoming" and inst.due_date <= cutoff:
+            items.append(
+                {
+                    "title": inst.task.title,
+                    "status": "upcoming",
+                    "due_date": inst.due_date,
+                    "days_until": (inst.due_date - today).days,
                 }
             )
     return items
@@ -111,7 +136,7 @@ def due_summary_items(db: Session, today: date) -> list[dict]:
 def send_daily_summary(db: Session, today: date) -> dict:
     items = due_summary_items(db, today)
     if not items:
-        return {"sent": False, "reason": "nichts fällig oder überfällig"}
+        return {"sent": False, "reason": "nichts im Benachrichtigungsfenster"}
     if not channel_enabled(db, "email"):
         return {"sent": False, "reason": "E-Mail-Benachrichtigung deaktiviert"}
     cfg = get_smtp_config(db)
@@ -122,7 +147,12 @@ def send_daily_summary(db: Session, today: date) -> dict:
         "",
     ]
     for item in sorted(items, key=lambda x: x["due_date"]):
-        label = "überfällig" if item["status"] == "overdue" else "fällig"
+        if item["status"] == "overdue":
+            label = "überfällig"
+        elif item["status"] == "due":
+            label = "fällig"
+        else:
+            label = f"in {max(item.get('days_until', 0), 0)} Tag(en)"
         lines.append(f"- {item['title']} ({label}, fällig am {item['due_date'].isoformat()})")
     lines.append("")
     lines.append(f"Öffnen: {config.APP_URL}")
@@ -181,6 +211,7 @@ def send_web_push(db: Session, payload: dict) -> int:
                 data=json.dumps(payload, ensure_ascii=False),
                 vapid_private_key=keys[0],
                 vapid_claims=claims,
+                ttl=86400,
             )
             sent += 1
         except Exception as exc:

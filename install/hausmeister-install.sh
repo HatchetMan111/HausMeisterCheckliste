@@ -44,7 +44,7 @@ if [[ $EUID -ne 0 ]]; then
 fi
 
 if [[ -z "$REPO_URL" ]]; then
-  read -r -e -p "Git-Repository-URL von $APP_NAME: " REPO_URL
+  read -r -p "Git-Repository-URL von $APP_NAME: " REPO_URL
   [[ -z "$REPO_URL" ]] && { fail "Repository-URL ist erforderlich."; exit 1; }
 fi
 
@@ -140,10 +140,17 @@ HAUSMEISTER_DATA_DIR=$APP_DIR/data
 HAUSMEISTER_BACKUP_DIR=$APP_DIR/data/backups
 HAUSMEISTER_PUSH_ENABLED=$PUSH_ENABLED
 HAUSMEISTER_APP_URL=$APP_PUBLIC_URL
+HAUSMEISTER_TZ=$TIMEZONE
 EOF
+  chmod 600 "$APP_DIR/.env"
 else
   sed -i "s|^HAUSMEISTER_PUSH_ENABLED=.*|HAUSMEISTER_PUSH_ENABLED=$PUSH_ENABLED|" "$APP_DIR/.env"
   sed -i "s|^HAUSMEISTER_APP_URL=.*|HAUSMEISTER_APP_URL=$APP_PUBLIC_URL|" "$APP_DIR/.env"
+  if grep -q "^HAUSMEISTER_TZ=" "$APP_DIR/.env"; then
+    sed -i "s|^HAUSMEISTER_TZ=.*|HAUSMEISTER_TZ=$TIMEZONE|" "$APP_DIR/.env"
+  else
+    echo "HAUSMEISTER_TZ=$TIMEZONE" >> "$APP_DIR/.env"
+  fi
 fi
 chown "$APP_USER:$APP_USER" "$APP_DIR/.env"
 chmod 600 "$APP_DIR/.env"

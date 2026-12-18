@@ -28,6 +28,10 @@
     --green: #7fb894;
     --green-dark: #9fd0b1;
     --green-light: #2b3d33;
+    --amber: #e0b062;
+    --red: #f08a96;
+    --blue: #8fbfe6;
+    --purple: #c3a8f5;
     --bg: #171d19;
     --bg-gradient: linear-gradient(180deg, #131a15 0%, #171d19 240px);
     --card: #1f2721;
@@ -42,7 +46,9 @@
   }
   .btn { background: #26302a; }
   .btn:hover { background: #2e3a32; }
-  .form input, .form select, .form textarea, .filter-card input, .filter-card select { background: #26302a; }
+  .form input, .form select, .form textarea, .filter-card input, .filter-card select,
+  .modal input, .modal textarea { background: #26302a; }
+  .badge.skipped { background: #3a3324; color: var(--amber); }
 }
 
 * { box-sizing: border-box; }
@@ -447,4 +453,128 @@ code {
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
+}
+
+
+/* ---------- Anleitung (So geht's) ---------- */
+
+.guide {
+  margin-top: 0.28rem;
+  font-size: 0.86rem;
+}
+.guide summary {
+  cursor: pointer;
+  color: var(--green-dark);
+  font-weight: 600;
+  width: fit-content;
+  border-radius: 6px;
+  padding: 0.05rem 0.15rem;
+}
+.guide summary:hover { text-decoration: underline; }
+.guide[open] summary { margin-bottom: 0.25rem; }
+.guide-text, .guide-steps {
+  color: var(--muted);
+  margin: 0.15rem 0 0.2rem;
+  padding-left: 1.25rem;
+  line-height: 1.5;
+}
+.guide-text { padding-left: 0.15rem; }
+.guide-steps li { margin-bottom: 0.12rem; }
+
+/* ---------- Badges / Status ---------- */
+
+.badge.skipped { background: var(--amber-bg); color: var(--amber); border-color: transparent; }
+.task-item.skipped { opacity: 0.7; }
+
+/* ----------Modal (Erledigt eintragen) ---------- */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 22, 18, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  backdrop-filter: blur(2px);
+}
+.modal {
+  width: min(30rem, 100%);
+  margin: 0;
+  max-height: 90vh;
+  overflow: auto;
+  animation: toast-in 0.16s ease;
+}
+.modal h3 { margin-bottom: 0.3rem; }
+.modal-task {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.modal label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.7rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.modal input, .modal textarea {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  background: var(--card);
+  color: var(--text);
+  width: 100%;
+}
+.modal textarea { resize: vertical; }
+.modal input:focus, .modal textarea:focus {
+  outline: 2px solid color-mix(in srgb, var(--green) 55%, transparent);
+  outline-offset: 1px;
+}
+
+/* ---------- Formular-Details ---------- */
+
+.field-label { font-size: 0.9rem; font-weight: 500; }
+.align-start { align-self: flex-start; width: fit-content; }
+.list-count { margin: 0 0 0.5rem; }
+
+.btn:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--green) 70%, transparent);
+  outline-offset: 2px;
+}
+
+/* ---------- Mobile Feinschliff ---------- */
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: 0.55rem 0.7rem;
+    gap: 0.35rem;
+    flex-wrap: nowrap;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .brand { justify-content: center; }
+  .topnav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    justify-content: flex-start;
+    padding-bottom: 0.1rem;
+  }
+  .topnav::-webkit-scrollbar { display: none; }
+  .topnav a { white-space: nowrap; padding: 0.45rem 0.7rem; }
+  .btn.small { min-height: 34px; padding: 0.32rem 0.7rem; font-size: 0.85rem; }
+  .task-actions .btn { min-height: 38px; }
+  .month-actions { width: 100%; }
+  .month-actions .btn { flex: 1; justify-content: center; }
+  main { padding: 0.9rem 0.75rem 1.6rem; }
+  .card { padding: 0.9rem 0.85rem; }
+  .modal { padding: 1rem; }
+  .guide summary { padding: 0.3rem 0.15rem; }
 }

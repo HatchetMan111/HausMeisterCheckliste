@@ -4,6 +4,77 @@ Alle nennenswerten Änderungen dieses Projekts werden hier dokumentiert.
 Format orientiert an [Keep a Changelog](https://keepachangelog.com/), Versionierung
 nach [SemVer](https://semver.org/).
 
+## [0.4.0] - 2026-12-18
+
+### Neu
+
+- **Kurzanleitung („So geht's“) für jede Aufgabe:** neues `guide`-Feld mit
+  Alembic-Migration, API-Feld, Import-Unterstützung (JSON/CSV) und aufklappbarer
+  Anzeige in Übersicht, Jahresplan und Aufgabenliste; editierbar im
+  Aufgabenformular. Alle 158 Aufgaben der Jahresbibliothek (sowie die 34
+  Beispielaufgaben) haben eine kurze Schritt-für-Schritt-Anleitung
+- **Auto-Bereich 🚗:** neue Aufgaben „Motoröl und Ölfilter wechseln“ und
+  „Batterie im Winter mit Multimeter testen“ (Ruhespannung messen, bei Bedarf
+  laden und nachmessen) – inklusive Anleitung und neuem Bereich/Kategorie
+  `kfz`
+- **Wasserfilterwechsel:** Aufgabe zu „Wasserfilter wechseln (Hausanlage)“
+  ausgebaut (alle 6 Monate, Priorität normal, ausführliche Anleitung)
+- **Erledigt-Dialog:** beim Abhaken können optional Name und Notiz erfasst
+  werden (Name wird im Browser gemerkt); Offline-Warteschlange überträgt beides
+- **Web Push:** Aktivieren auf einem Gerät schaltet den Push-Kanal automatisch
+  ein; Abmelden-Button; Test-Push meldet „kein Gerät abonniert“; Push-TTL 24 h
+- **Einstellungen:** SMTP-Passwort lässt sich jetzt auch löschen
+
+### Behoben
+
+- **Checklisten-Import über die Web-UI war komplett defekt:** der Pfad zum
+  Import-Skript zeigte auf `app/scripts/` statt `scripts/` (HTTP 500 „Import-
+  Skript nicht gefunden“); kaputte Importdateien geben jetzt sauber 422 statt
+  500, Dateien sind auf 10 MB begrenzt
+- **Backup-Import über die Web-UI stürzte ab:** das Datei-Eingabefeld hatte
+  kein `name="file"`; alte Backups werden nach dem Import automatisch migriert
+  und Basisbereiche ergänzt
+- **„Inaktive anzeigen“ war invertiert:** zeigte nur inaktive Aufgaben statt
+  aller; Standard ist jetzt „nur aktive“, mit Häkchen alle
+- **Jahresplan bei Fenstern über den Jahreswechsel (z. B. Nov–Feb):** Aufgabe
+  fehlte im Januar/Februar und ließ sich nicht abhaken; Instanzen aus dem
+  Vorjahr werden geladen, der Monats-Fokus erkennt die Fensterabdeckung und
+  „Alle abhaken“/„Zurücksetzen“ berücksichtigen den Monat
+- **Einmalige Aufgaben im Jahresplan:** erschienen fälschlich in jedem Jahr mit
+  gleichem Monat und doppelt (Monat + „Laufende“); jetzt nur im richtigen Jahr
+  und ohne Doppel-Anzeige
+- **Überfällig-Zähler:** nutzt jetzt die echte Statusberechnung (Monatsaufgaben
+  sind erst ab Folgemonat überfällig); `overdue_total` zählte vorher auch heute
+  fällige Aufgaben
+- **Zeitplan-Änderung räumte nicht auf:** beim Bearbeiten oder Importieren
+  blieben alte offene Fälligkeiten stehen; jetzt werden nicht mehr passende
+  offene Instanzen entfernt (Verlauf bleibt erhalten)
+- **Intervall-Aufgaben:** nächste Fälligkeit wird nach dem Erledigen ab dem
+  Erledigungsdatum berechnet und erzeugt keine doppelte offene Instanz mehr
+- **`Tage im Voraus` (`notify_days_ahead`) hatte keine Wirkung:** E-Mail und
+  Push enthalten jetzt auch demnächst fällige Aufgaben im konfigurierten
+  Zeitfenster; Hinweis in der Einstellung ergänzt
+- **Slugs mit Umlauten:** „Ölwechsel“ ergab `lwechsel` – jetzt Umschrift
+  (`oelwechsel`, `strasse`, …)
+- **Validierung:** leere Titel beim Bearbeiten, negative Dauer und leere Slugs
+  werden abgelehnt; Monatslisten im Import tolerieren ungültige Werte
+- **`update.sh`:** liest `.env` (Backup-Pfad, Domain), sichert als
+  App-Benutzer, nutzt die konfigurierte Domain für den Health-Check und
+  aktualisiert die Jahresbibliothek automatisch; Installer: `HAUSMEISTER_TZ`
+  landet in `.env`, `--auto` fragt nicht mehr nach der Repo-URL, `read -e`
+  entfernt
+
+### Geändert
+
+- **UI/Design:** Anleitungen als `<details>`-Aufklapper, dunkler Modus mit
+  besseren Kontrasten, mobile Topbar mit horizontaler Navigation, größere
+  Touch-Ziele, Fokus-Ringe, „übersprungen“-Badge im Jahresplan, Monat
+  zurücksetzen fragt nach, Toasts statt `alert`/`confirm`-Altreste
+- **Tests:** 68 Tests (u. a. für Anleitung, Auto-Aufgaben, Fenster über
+  Jahreswechsel, Reconciliation, Intervall-Fix, `notify_days_ahead`,
+  Push-Kanal, UI-Import-Pfad); instabiler Zeitzonentest isoliert
+- README: Aufgabenanzahl/Neuheiten korrigiert (158 inkl. Auto & Anleitungen)
+
 ## [0.3.1] - 2026-11-12
 
 ### Behoben

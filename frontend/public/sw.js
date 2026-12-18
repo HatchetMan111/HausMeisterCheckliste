@@ -1,4 +1,4 @@
-const CACHE_NAME = "hausmeister-v2";
+const CACHE_NAME = "hausmeister-v3";
 const SHELL = [
   "/",
   "/index.html",
@@ -54,7 +54,9 @@ async function replayQueue() {
         body: JSON.stringify(item.body),
         credentials: "same-origin",
       });
-      if (res.ok) {
+      // Erfolgreich oder endgültig abgelehnt (z. B. 404/409) → Eintrag entfernen.
+      // Bei Netzwerkfehlern/5xx/429 bleibt er für den nächsten Versuch liegen.
+      if (res.ok || (res.status >= 400 && res.status < 500 && res.status !== 429)) {
         await queueDelete(item.id);
       }
     } catch (err) {

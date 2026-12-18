@@ -66,6 +66,7 @@ AREAS: list[tuple[str, str]] = [
     ("technik", "Technik"),
     ("garten", "Garten"),
     ("sicherheit", "Sicherheit"),
+    ("auto", "Auto"),
 ]
 
 

@@ -129,8 +129,14 @@ if [[ -z "$TEMPLATE_STORAGE" ]]; then
 fi
 info "Vorlagen-Storage: $TEMPLATE_STORAGE"
 
-read -r -p "Git-Repository-URL von $APP_NAME [${REPO_URL}]: " INPUT
-REPO_URL="${INPUT:-$REPO_URL}"
+if [[ -n "${HAUSMEISTER_REPO_URL:-}" ]]; then
+  info "Git-Repository-URL aus Umgebungsvariable: $REPO_URL"
+elif [[ $AUTO -eq 1 ]]; then
+  info "Git-Repository-URL (Auto-Modus): $REPO_URL"
+else
+  read -r -p "Git-Repository-URL von $APP_NAME [${REPO_URL}]: " INPUT
+  REPO_URL="${INPUT:-$REPO_URL}"
+fi
 [[ -z "$REPO_URL" ]] && { fail "Repository-URL ist erforderlich."; exit 1; }
 ask APP_VERSION "$APP_VERSION" "Version/Tag (latest = höchster Release-Tag)"
 
@@ -195,8 +201,14 @@ done
 
 info "Installer in den Container pushen und ausführen …"
 pct push "$CTID" "$INSTALL_SCRIPT" /tmp/hausmeister-install.sh --perms 755
-pct exec "$CTID" -- bash -c \
-  "HAUSMEISTER_REPO_URL='$REPO_URL' HAUSMEISTER_VERSION='$APP_VERSION' HAUSMEISTER_PUSH_ENABLED='$PUSH_ENABLED' bash /tmp/hausmeister-install.sh"
+INSTALL_ENV="HAUSMEISTER_REPO_URL='$REPO_URL' HAUSMEISTER_VERSION='$APP_VERSION' HAUSMEISTER_PUSH_ENABLED='$PUSH_ENABLED'"
+if [[ -n "${HAUSMEISTER_APP_URL:-}" ]]; then
+  INSTALL_ENV="$INSTALL_ENV HAUSMEISTER_APP_URL='$HAUSMEISTER_APP_URL'"
+fi
+if [[ -n "${HAUSMEISTER_TZ:-}" ]]; then
+  INSTALL_ENV="$INSTALL_ENV HAUSMEISTER_TZ='$HAUSMEISTER_TZ'"
+fi
+pct exec "$CTID" -- bash -c "$INSTALL_ENV bash /tmp/hausmeister-install.sh"
 
 CT_ACTUAL_IP=$(pct exec "$CTID" -- hostname -I 2>/dev/null | awk '{print $1}' || true)
 info "=== Fertig ==="

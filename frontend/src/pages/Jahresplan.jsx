@@ -22,8 +22,10 @@ export default function Jahresplan() {
   const [busyMonth, setBusyMonth] = useState(null);
 
   const view = params.get("view") === "year" ? "year" : "month";
-  const month = Number(params.get("month")) || new Date().getMonth() + 1;
-  const priority = params.get("priority") || "all";
+  const monthParam = Number(params.get("month"));
+  const month = monthParam >= 1 && monthParam <= 12 ? monthParam : new Date().getMonth() + 1;
+  const priorityParam = params.get("priority") || "all";
+  const priority = PRIORITY_FILTERS.some((f) => f.value === priorityParam) ? priorityParam : "all";
 
   useEffect(() => {
     let alive = true;
@@ -43,7 +45,19 @@ export default function Jahresplan() {
     setParams(next);
   }
 
+  async function refresh() {
+    setData(await api.get(`/api/maintenance/jahresplan?view=${view}&month=${month}&priority=${priority}`));
+  }
+
   async function monthAction(m, action) {
+    if (
+      action === "reopen" &&
+      !window.confirm(
+        "Alle Erledigungen dieses Monats zurücksetzen? Die zugehörigen Verlaufseinträge werden gelöscht."
+      )
+    ) {
+      return;
+    }
     setBusyMonth(m);
     try {
       const res = await api.post(`/api/maintenance/${action}-month/${m}`);
@@ -52,7 +66,7 @@ export default function Jahresplan() {
           ? `Monat abgehakt (${res.completed} Aufgabe(n)) ✓`
           : `Monat zurückgesetzt (${res.reopened})`
       );
-      setData(await api.get(`/api/maintenance/jahresplan?view=${view}&month=${month}&priority=${priority}`));
+      await refresh();
     } catch (err) {
       showToast(err.message, true);
     } finally {
@@ -118,10 +132,20 @@ export default function Jahresplan() {
           <div className="month-head">
             <h2>{mrow.name}</h2>
             <div className="month-actions">
-              <button className="btn small primary" disabled={busyMonth === mrow.month} onClick={() => monthAction(mrow.month, "complete")}>
+              <button
+                className="btn small primary"
+                disabled={busyMonth === mrow.month}
+                title="Alle Aufgaben dieses Monats abhaken (unabhängig vom Filter)"
+                onClick={() => monthAction(mrow.month, "complete")}
+              >
                 ✓ Alle abhaken
               </button>
-              <button className="btn small" disabled={busyMonth === mrow.month} onClick={() => monthAction(mrow.month, "reopen")}>
+              <button
+                className="btn small"
+                disabled={busyMonth === mrow.month}
+                title="Erledigungen dieses Monats zurücksetzen"
+                onClick={() => monthAction(mrow.month, "reopen")}
+              >
                 ↺ Zurücksetzen
               </button>
             </div>

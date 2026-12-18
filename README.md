@@ -22,7 +22,8 @@ Hausmeister nimmt dir das Merken ab:
   Dashboard (Überfällig / Heute / Diese Woche / Demnächst) und schickt dir auf
   Wunsch täglich eine E-Mail-Zusammenfassung.
 - **Ein Klick auf „Erledigt“** dokumentiert, wann und von wem die Aufgabe gemacht
-  wurde – der Verlauf zeigt auf einen Blick die Historie jeder Aufgabe.
+  wurde – optional mit Notiz und Name; der Verlauf zeigt auf einen Blick die
+  Historie jeder Aufgabe.
 - **Auch im Keller, Garten oder auf dem Dach ohne Empfang nutzbar:** die App ist
   eine PWA – auf dem Handy wie eine eigene App installierbar, „Erledigt“-Klicks
   ohne Netz werden automatisch nachgeholt.
@@ -66,9 +67,15 @@ maintenance“ sind bewusst **nicht** Teil dieser Version.
   umschaltbar) und 📋 Jahresübersicht (alle 12 Monate auf einen Blick) – inkl.
   Zähler (Aufgaben / erledigt / offen), Filtern (⚡ Wichtig, ⏱ Empfohlen,
   📌 Optional, 💡 Smart-Tipps), „✓ Alle abhaken“ und „↺ Zurücksetzen“ pro Monat
-- **Fertige Jahresbibliothek:** 158 Aufgaben über Heizung, PV/Energie,
-  Dach/Fassade, Keller, Sicherheit inkl. Smart-Home-Tipps, Wasser/Pool,
-  Garten und Fenster – monatsgenau verteilt (siehe [Jahresplan](#jahres-checkliste-nutzen))
+- **Kurzanleitung je Aufgabe:** jede Aufgabe kann eine Schritt-für-Schritt-Anleitung
+  („📖 So geht's“, aufklappbar) enthalten – bei der mitgelieferten Bibliothek ist
+  sie für alle Aufgaben mit dabei; eigene Anleitungen pflegst du direkt im
+  Aufgabenformular
+- **Fertige Jahresbibliothek:** 158 Aufgaben mit Kurzanleitungen über Heizung,
+  PV/Energie, Dach/Fassade, Keller, Sicherheit inkl. Smart-Home-Tipps,
+  Wasser/Pool, Garten, Fenster und Auto (u. a. Ölwechsel, Batterie-Test im Winter
+  mit dem Multimeter, Wasserfilterwechsel) – monatsgenau verteilt
+  (siehe [Jahresplan](#jahres-checkliste-nutzen))
 - Aufgabenbibliothek mit Bereichen (Haus, Hof, Technik, Garten, Sicherheit) und Kategorien
 - Aufgaben aktivieren/deaktivieren, eigene Aufgaben anlegen, bearbeiten, löschen
 - Vier eindeutige Zeitplan-Typen (siehe [Zeitplan-Typen](#zeitplan-typen))
@@ -424,11 +431,13 @@ Alternativ den ZIP-Download regelmäßig manuell/extern abholen.
 Die aktive Aufgabenbibliothek (`data/templates/jahresplan.json`) wird bei der
 Installation automatisch geladen: **158 Aufgaben** monatsgenau über das ganze Jahr
 (Heizung & Energie, PV, Dach/Fassade/Keller, Sicherheit inkl. Smart-Home-Tipps,
-Wasser & Pool, Garten, Fenster & Türen). Smart-Home-/Sensorik-Tipps sind mit
-`"source": "tip"` markiert und über den 💡-Filter auffindbar.
+Wasser & Pool, Garten, Fenster & Türen, Auto inkl. Ölwechsel und Batterie-Check
+im Winter) – jede Aufgabe mit einer kurzen Anleitung („📖 So geht's“).
+Smart-Home-/Sensorik-Tipps sind mit `"source": "tip"` markiert und über den
+💡-Filter auffindbar.
 
 Die Datei `data/templates/checklist.json` dient als **Formatbeispiel** für
-eigene Importe und wird vom Installer nicht geladen.
+eigene Importe (ebenfalls mit `guide`-Feld) und wird vom Installer nicht geladen.
 
 Eigene Checklisten (JSON oder CSV) ersetzen oder ergänzen die Bibliothek:
 
@@ -457,6 +466,7 @@ erhalten.
       "slug": "lueftungsfilter-wechseln",
       "title": "Filter der Lüftungsanlage wechseln",
       "description": "Aussen- und Innenfilter wechseln.",
+      "guide": "1. Anlage ausschalten und Filterfach öffnen.\n2. Filter tauschen.\n3. Kondensatablauf prüfen.",
       "area": "technik",
       "category": "heizung",
       "priority": "high",
@@ -471,10 +481,11 @@ erhalten.
 
 ### CSV-Format
 
-Header-Zeile mit den Spalten: `slug,title,description,area,category,priority,
+Header-Zeile mit den Spalten: `slug,title,description,guide,area,category,priority,
 schedule_type,interval_days,window_start_month,window_end_month,repeat_months,
 repeat_day,due_date,start_date,estimated_minutes,source`.
-`repeat_months` als `3;6;9;12`. Pflichtspalten: `slug`, `title`.
+`repeat_months` als `3;6;9;12`; `guide` nutzt `\n` als Zeilentrenner (jede Zeile
+wird in der App als eigener Schritt nummeriert). Pflichtspalten: `slug`, `title`.
 
 ## Update
 
@@ -483,8 +494,15 @@ bash update.sh   # im Container, als root
 ```
 
 Sichert vorher die Datenbank, wechselt auf den **höchsten Git-Tag**, installiert
-ggf. neue Abhängigkeiten, fährt Alembic-Migrationen hoch, startet den Dienst neu
-und verifiziert den Health-Check. Läuft bereits der höchste Tag, geschieht nichts.
+ggf. neue Abhängigkeiten, fährt Alembic-Migrationen hoch, importiert die
+mitgelieferte Jahresbibliothek (neue Aufgaben & Anleitungen; bestehende Verläufe
+bleiben erhalten), startet den Dienst neu und verifiziert den Health-Check.
+Läuft bereits der höchste Tag, geschieht nichts.
+
+> **Hinweis für Bestandsinstallationen:** Seit 0.4.0 gibt es das Feld `guide`
+> (Kurzanleitung) und den Bereich **Auto**. Der Update-Lauf importiert die
+> Bibliothek automatisch. Wer manuell aktualisiert, führt einmal aus:
+> `sudo /opt/hausmeister/venv/bin/python /opt/hausmeister/scripts/import_checklist.py /opt/hausmeister/data/templates/jahresplan.json`
 
 ## Zeitplan-Typen
 

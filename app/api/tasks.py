@@ -5,7 +5,7 @@ from datetime import date
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload, selectinload
 
 from ..db import get_db
 from ..models import Area, Category, Task
@@ -14,8 +14,16 @@ from ..services import recurrence, scheduler
 router = APIRouter(prefix="/api/tasks", tags=["tasks"])
 
 
+_UMLAUTS = str.maketrans({
+    "ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss",
+    "Ä": "ae", "Ö": "oe", "Ü": "ue",
+})
+
+
 def slugify(text: str) -> str:
-    slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    """ASCII-Slug mit Umlaut-Umschrift (Ölwechsel → oelwechsel)."""
+    ascii_text = text.translate(_UMLAUTS).lower()
+    slug = re.sub(r"[^a-z0-9]+", "-", ascii_text).strip("-")
     return slug or "aufgabe"
 
 
@@ -43,6 +51,7 @@ class TaskPayload(BaseModel):
     title: str
     slug: str | None = None
     description: str | None = None
+    guide: str | None = None
     area: str | None = None
     category: str | None = None
     priority: str = "normal"
@@ -90,12 +99,20 @@ def apply_payload(db: Session, task: Task, payload: TaskPayload) -> None:
         raise HTTPException(status_code=422, detail=errors)
     if payload.priority not in ("high", "normal", "low"):
         raise HTTPException(status_code=422, detail="priority muss high, normal oder low sein.")
+    title = (payload.title or "").strip()
+    if not title:
+        raise HTTPException(status_code=422, detail="Titel ist erforderlich.")
+    if payload.estimated_minutes is not None and payload.estimated_minutes < 0:
+        raise HTTPException(status_code=422, detail="Geschätzte Dauer darf nicht negativ sein.")
+    if payload.guide is not None and len(payload.guide) > 20000:
+        raise HTTPException(status_code=422, detail="Anleitung ist zu lang (max. 20.000 Zeichen).")
 
     area = resolve_area(db, payload.area)
     category = resolve_category(db, payload.category, area)
 
-    task.title = payload.title.strip()
-    task.description = payload.description
+    task.title = title
+    task.description = (payload.description or "").strip() or None
+    task.guide = (payload.guide or "").strip() or None
     task.area_id = area.id if area else None
     task.category_id = category.id if category else None
     task.priority = payload.priority
@@ -111,6 +128,21 @@ def apply_payload(db: Session, task: Task, payload: TaskPayload) -> None:
     task.active = payload.active
 
 
+def schedule_signature(task: Task) -> tuple:
+    """Alle Felder, die die erzeugten Fälligkeiten beeinflussen."""
+    return (
+        task.schedule_type,
+        task.interval_days,
+        task.window_start_month,
+        task.window_end_month,
+        list(task.repeat_months) if task.repeat_months else None,
+        task.repeat_day,
+        task.due_date,
+        task.start_date,
+        task.active,
+    )
+
+
 def serialize_task(task: Task) -> dict:
     open_inst = next((i for i in task.instances if i.status == "open"), None)
     return {
@@ -118,6 +150,7 @@ def serialize_task(task: Task) -> dict:
         "slug": task.slug,
         "title": task.title,
         "description": task.description,
+        "guide": task.guide,
         "area": task.area.slug if task.area else None,
         "area_name": task.area.name if task.area else None,
         "category": task.category.slug if task.category else None,
@@ -147,7 +180,9 @@ def list_tasks(
     q: str | None = None,
     db: Session = Depends(get_db),
 ):
-    query = db.query(Task)
+    query = db.query(Task).options(
+        selectinload(Task.instances), joinedload(Task.area), joinedload(Task.category)
+    )
     if area:
         query = query.join(Task.area).filter(Area.slug == area)
     if category:
@@ -164,11 +199,12 @@ def list_tasks(
 def create_task(payload: TaskPayload, db: Session = Depends(get_db)):
     if not payload.title.strip():
         raise HTTPException(status_code=422, detail="Titel ist erforderlich.")
+    explicit_slug = (payload.slug or "").strip()
     task = Task(
-        slug=payload.slug.strip() if payload.slug else unique_slug(db, payload.title),
+        slug=explicit_slug if explicit_slug else unique_slug(db, payload.title),
         source="user",
     )
-    if payload.slug:
+    if explicit_slug:
         existing = db.query(Task).filter(Task.slug == task.slug).one_or_none()
         if existing:
             raise HTTPException(status_code=409, detail=f"Slug existiert bereits: {task.slug}")
@@ -182,7 +218,12 @@ def create_task(payload: TaskPayload, db: Session = Depends(get_db)):
 
 @router.get("/{task_id}")
 def get_task(task_id: int, db: Session = Depends(get_db)):
-    task = db.query(Task).filter(Task.id == task_id).one_or_none()
+    task = (
+        db.query(Task)
+        .options(selectinload(Task.instances), joinedload(Task.area), joinedload(Task.category))
+        .filter(Task.id == task_id)
+        .one_or_none()
+    )
     if task is None:
         raise HTTPException(status_code=404, detail="Aufgabe nicht gefunden.")
     return serialize_task(task)
@@ -193,9 +234,14 @@ def update_task(task_id: int, payload: TaskPayload, db: Session = Depends(get_db
     task = db.query(Task).filter(Task.id == task_id).one_or_none()
     if task is None:
         raise HTTPException(status_code=404, detail="Aufgabe nicht gefunden.")
+    before = schedule_signature(task)
     apply_payload(db, task, payload)
+    db.flush()
+    if schedule_signature(task) != before:
+        scheduler.reconcile_instances_for_task(db, task)
     db.commit()
-    scheduler.ensure_instances_for_task(db, task)
+    if task.active:
+        scheduler.ensure_instances_for_task(db, task)
     db.refresh(task)
     return serialize_task(task)
 
@@ -215,6 +261,8 @@ def toggle_task(task_id: int, db: Session = Depends(get_db)):
     if task is None:
         raise HTTPException(status_code=404, detail="Aufgabe nicht gefunden.")
     task.active = not task.active
+    if task.active:
+        scheduler.reconcile_instances_for_task(db, task)
     db.commit()
     if task.active:
         scheduler.ensure_instances_for_task(db, task)

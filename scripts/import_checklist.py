@@ -17,6 +17,7 @@ CSV_FIELDS = [
     "slug",
     "title",
     "description",
+    "guide",
     "area",
     "category",
     "priority",
@@ -79,8 +80,14 @@ def _date_or_none(value):
 def _parse_months(value) -> list[int] | None:
     if value in (None, ""):
         return None
-    if isinstance(value, list):
-        return [int(m) for m in value]
+    if isinstance(value, (list, tuple)):
+        months = []
+        for item in value:
+            try:
+                months.append(int(item))
+            except (TypeError, ValueError):
+                continue
+        return months or None
     months = []
     for part in str(value).replace(",", ";").split(";"):
         part = part.strip()
@@ -100,11 +107,12 @@ def _ensure_schema() -> None:
 
 
 def run_import(path: Path, deactivate_missing: bool = False) -> dict:
-    init()
-    _ensure_schema()
-    from app.db import SessionLocal
+    from app import db as app_db
 
-    db = SessionLocal()
+    _ensure_schema()
+    if app_db.SessionLocal is None:
+        init()
+    db = app_db.SessionLocal()
     try:
         seed_base_data(db)
         data, entries = load_entries(path)
@@ -140,8 +148,18 @@ def run_import(path: Path, deactivate_missing: bool = False) -> dict:
             title = str(entry.get("title") or "").strip()
             if not slug or not title:
                 raise SystemExit(f"Eintrag ohne slug oder title uebersprungen: {entry}")
+            if slug in seen_slugs:
+                raise SystemExit(f"Doppelter slug in Importdatei: {slug}")
             seen_slugs.add(slug)
             task = db.query(Task).filter(Task.slug == slug).one_or_none()
+            schedule_fields = (
+                "schedule_type", "interval_days", "window_start_month", "window_end_month",
+                "repeat_months", "repeat_day", "due_date", "start_date",
+            )
+            is_existing = task is not None
+            before_schedule = (
+                tuple(getattr(task, f) for f in schedule_fields) if is_existing else None
+            )
             if task is None:
                 task = Task(slug=slug, source=str(entry.get("source") or default_source))
                 db.add(task)
@@ -172,7 +190,8 @@ def run_import(path: Path, deactivate_missing: bool = False) -> dict:
                 task.area_id = area.id
 
             task.title = title
-            task.description = entry.get("description") or None
+            task.description = str(entry.get("description") or "").strip() or None
+            task.guide = str(entry.get("guide") or "").strip() or None
             task.priority = entry.get("priority") if entry.get("priority") in ("high", "normal", "low") else "normal"
             st = entry.get("schedule_type") or task.schedule_type or "one_time"
             task.schedule_type = st
@@ -186,6 +205,8 @@ def run_import(path: Path, deactivate_missing: bool = False) -> dict:
             task.estimated_minutes = _int_or_none(entry.get("estimated_minutes"))
             if entry.get("source"):
                 task.source = str(entry["source"])
+            if is_existing and before_schedule != tuple(getattr(task, f) for f in schedule_fields):
+                scheduler.reconcile_instances_for_task(db, task)
 
         deactivated = 0
         if deactivate_missing:

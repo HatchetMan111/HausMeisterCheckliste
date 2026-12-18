@@ -35,6 +35,7 @@ export default function Settings() {
         property_name: s.property.name,
         property_address: s.property.address || "",
         email_enabled: s.channels.email,
+        push_enabled: s.channels.push,
         smtp_host: s.smtp.host,
         smtp_port: s.smtp.port,
         smtp_security: s.smtp.security,
@@ -54,6 +55,18 @@ export default function Settings() {
       return false;
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function clearPassword() {
+    if (!window.confirm("Gespeichertes SMTP-Passwort löschen?")) return;
+    try {
+      const updated = await api.put("/api/settings", { smtp_clear_password: true });
+      setS(updated);
+      setSmtpPassword("");
+      showToast("SMTP-Passwort gelöscht.");
+    } catch (err) {
+      showToast(err.message, true);
     }
   }
 
@@ -100,25 +113,44 @@ export default function Settings() {
         keys: sub.toJSON().keys,
         user_agent: navigator.userAgent,
       });
+      setS(await api.get("/api/settings"));
       showToast("Push aktiviert ✓");
     } catch (err) {
-      showToast("Push-Aktivierung fehlgeschlagen. Zertifikat bestätigt?", true);
+      showToast("Push-Aktivierung fehlgeschlagen: " + err.message, true);
+    }
+  }
+
+  async function unsubscribePush() {
+    try {
+      if ("serviceWorker" in navigator) {
+        const reg = await navigator.serviceWorker.ready;
+        const sub = await reg.pushManager.getSubscription();
+        if (sub) {
+          await api.post("/api/settings/push/unsubscribe", { endpoint: sub.endpoint });
+          await sub.unsubscribe();
+        }
+      }
+      setS(await api.get("/api/settings"));
+      showToast("Push auf diesem Gerät deaktiviert.");
+    } catch (err) {
+      showToast(err.message, true);
     }
   }
 
   async function testPush() {
     try {
-      await api.post("/api/settings/push/test");
-      showToast("Test-Push versendet ✓");
+      const res = await api.post("/api/settings/push/test");
+      if (res.sent > 0) showToast(`Test-Push an ${res.sent} Gerät(e) versendet ✓`);
+      else showToast("Kein Gerät abonniert – bitte zuerst Push auf diesem Gerät aktivieren.", true);
     } catch (err) {
-      showToast("Test-Push fehlgeschlagen.", true);
+      showToast("Test-Push fehlgeschlagen: " + err.message, true);
     }
   }
 
   async function importChecklist(event) {
     event.preventDefault();
     const fileInput = event.target.elements.file;
-    if (!fileInput.files.length) return;
+    if (!fileInput || !fileInput.files.length) return;
     const fd = new FormData();
     fd.append("file", fileInput.files[0]);
     try {
@@ -133,7 +165,7 @@ export default function Settings() {
   async function importBackup(event) {
     event.preventDefault();
     const fileInput = event.target.elements.file;
-    if (!fileInput.files.length) return;
+    if (!fileInput || !fileInput.files.length) return;
     if (!window.confirm("Backup importieren überschreibt ALLE aktuellen Daten! Fortfahren?")) return;
     const fd = new FormData();
     fd.append("file", fileInput.files[0]);
@@ -221,6 +253,11 @@ export default function Settings() {
                 value={smtpPassword}
                 onChange={(e) => setSmtpPassword(e.target.value)}
               />
+              {s.smtp.password_set && (
+                <button type="button" className="btn small danger align-start" onClick={clearPassword}>
+                  Passwort löschen
+                </button>
+              )}
             </label>
             <label>
               Absender
@@ -241,6 +278,7 @@ export default function Settings() {
                 value={s.notify_days_ahead ?? 7}
                 onChange={(e) => set("notify_days_ahead", e.target.value)}
               />
+              <span className="hint">Aufgaben, die innerhalb dieser Tage fällig werden, stehen in der Benachrichtigung.</span>
             </label>
           </div>
 
@@ -261,11 +299,15 @@ export default function Settings() {
           <>
             <p>
               Push-Kanal: <strong>{s.channels.push ? "aktiv" : "inaktiv"}</strong>. Voraussetzung:
-              Das Zertifikat muss auf diesem Gerät bestätigt sein (siehe Hilfe).
+              Das Zertifikat muss auf diesem Gerät bestätigt sein (siehe Hilfe). Beim Aktivieren auf
+              einem Gerät wird der Push-Kanal automatisch mit eingeschaltet.
             </p>
             <div className="form-actions">
               <button type="button" className="btn primary" onClick={subscribePush}>
                 Push auf diesem Gerät aktivieren
+              </button>
+              <button type="button" className="btn" onClick={unsubscribePush}>
+                Push auf diesem Gerät deaktivieren
               </button>
               <button type="button" className="btn" onClick={testPush}>
                 Test-Push senden
@@ -291,7 +333,7 @@ export default function Settings() {
         <form className="form" onSubmit={importBackup}>
           <label>
             Backup-Datei (ZIP) importieren
-            <input type="file" accept=".zip" required />
+            <input type="file" name="file" accept=".zip" required />
           </label>
           <button className="btn danger" type="submit">Backup importieren (überschreibt Daten!)</button>
         </form>
@@ -316,9 +358,8 @@ export default function Settings() {
           <button className="btn primary" type="submit">Importieren</button>
         </form>
         <p className="hint">
-          Die mitgelieferten Vorlagen sind Platzhalter (Kennzeichnung „Platzhalter" in der
-          Aufgabenliste) und vor dem ersten produktiven Einsatz durch echte Checklisten-Inhalte zu
-          ersetzen.
+          Die mitgelieferte Jahresbibliothek umfasst 158 Aufgaben inkl. Auto-Bereich und
+          Kurzanleitungen. Platzhalter-Aufgaben sind in der Aufgabenliste entsprechend markiert.
         </p>
       </section>
     </>

@@ -267,14 +267,16 @@ def test_history_returns_local_timezone(client, db):
                 due_date=date(2030, 1, 1), active=True)
     db.add(task)
     db.commit()
-    db.add(TaskCompletion(task_id=task.id, completed_at=datetime(2026, 11, 12, 23, 30)))
+    db.add(TaskCompletion(
+        task_id=task.id, completed_at=datetime(2026, 11, 12, 23, 30), note="tz-test"
+    ))
     db.commit()
 
-    resp = client.get("/api/maintenance/history?limit=1")
+    resp = client.get("/api/maintenance/history?limit=500")
     assert resp.status_code == 200
-    completed_at = resp.json()["completions"][0]["completed_at"]
+    entry = next(c for c in resp.json()["completions"] if c["note"] == "tz-test")
     # Europe/Berlin = UTC+1 (im November): 23:30 UTC → 00:30+01:00
-    assert completed_at.startswith("2026-11-13T00:30:00+01:00")
+    assert entry["completed_at"].startswith("2026-11-13T00:30:00+01:00")
 
 
 def test_search_escapes_like_wildcards(client):
@@ -294,9 +296,10 @@ def test_meta_endpoint(client):
     assert resp.status_code == 200
     data = resp.json()
     slugs = {a["slug"] for a in data["areas"]}
-    assert {"haus", "hof", "technik", "garten", "sicherheit"} <= slugs
+    assert {"haus", "hof", "technik", "garten", "sicherheit", "auto"} <= slugs
     assert data["app_name"] == "Hausmeister"
     assert isinstance(data["categories"], list)
+    assert all("area" in c for c in data["categories"])
 
 
 def test_import_checklist_rejects_wrong_suffix(client):

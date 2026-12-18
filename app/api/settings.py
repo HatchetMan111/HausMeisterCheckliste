@@ -30,7 +30,7 @@ def settings_public(db: Session) -> dict:
     vapid_pub = notifications.get_setting(db, "vapid_public")
     try:
         notify_days_ahead = int(notifications.get_setting(db, "notify_days_ahead") or 7)
-    except ValueError:
+    except (TypeError, ValueError):
         notify_days_ahead = 7
     return {
         "property": {"name": prop.name, "address": prop.address},
@@ -105,8 +105,6 @@ def update_settings(payload: SettingsPayload, db: Session = Depends(get_db)):
     for key, value in str_fields.items():
         if value is not None:
             notifications.set_setting(db, key, value.strip())
-    if payload.smtp_host is not None and payload.smtp_host.strip() == "":
-        notifications.set_setting(db, "smtp_host", "")
     if payload.smtp_security is not None:
         notifications.set_setting(db, "smtp_security", payload.smtp_security)
     if payload.smtp_port is not None:
@@ -192,6 +190,9 @@ def push_subscribe(payload: PushSubscribePayload, db: Session = Depends(get_db))
     sub.auth = payload.keys["auth"]
     sub.user_agent = (payload.user_agent or "")[:300] or None
     db.commit()
+    # Wer Push auf einem Gerät aktiviert, will den Kanal auch aktiv haben –
+    # sonst würde der tägliche Lauf nie Push-Nachrichten versenden.
+    notifications.set_channel(db, "push", True)
     return {"ok": True}
 
 
@@ -209,6 +210,8 @@ def push_unsubscribe(payload: PushUnsubscribePayload, db: Session = Depends(get_
     if sub:
         db.delete(sub)
         db.commit()
+    if db.query(PushSubscription).count() == 0:
+        notifications.set_channel(db, "push", False)
     return {"ok": True}
 
 
@@ -239,9 +242,12 @@ async def import_checklist(file: UploadFile):
         )
     config.ensure_dirs()
     target = config.DATA_DIR / f"upload-{safe_name}"
-    target.write_bytes(await file.read())
+    raw = await file.read()
+    if len(raw) > 10 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Datei ist zu groß (max. 10 MB).")
+    target.write_bytes(raw)
 
-    script = Path(__file__).resolve().parent.parent / "scripts" / "import_checklist.py"
+    script = Path(__file__).resolve().parent.parent.parent / "scripts" / "import_checklist.py"
     if not script.exists():
         target.unlink(missing_ok=True)
         raise HTTPException(status_code=500, detail="Import-Skript nicht gefunden.")
@@ -251,7 +257,7 @@ async def import_checklist(file: UploadFile):
     spec.loader.exec_module(module)
     try:
         result = module.run_import(target)
-    except Exception as exc:
+    except (Exception, SystemExit) as exc:
         target.unlink(missing_ok=True)
         raise HTTPException(status_code=422, detail=f"Import fehlgeschlagen: {exc}")
     target.unlink(missing_ok=True)

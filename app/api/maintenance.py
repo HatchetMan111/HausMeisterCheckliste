@@ -4,6 +4,7 @@ import io
 import os
 import sqlite3
 import zipfile
+from pathlib import Path
 from datetime import date, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Response, UploadFile
@@ -30,6 +31,7 @@ def serialize_instance(inst: TaskInstance, status: str) -> dict:
         "slug": task.slug,
         "title": task.title,
         "description": task.description,
+        "guide": task.guide,
         "area": task.area.slug if task.area else None,
         "area_name": task.area.name if task.area else None,
         "category": task.category.slug if task.category else None,
@@ -83,8 +85,19 @@ def _get_open_instance(db: Session, instance_id: int) -> TaskInstance:
     return inst
 
 
-def _schedule_next_interval(db: Session, task: Task, from_date: date) -> None:
+def _schedule_next_interval(
+    db: Session, task: Task, from_date: date, exclude_instance_id: int | None = None
+) -> None:
     if task.schedule_type != "interval_days":
+        return
+    # Nur eine offene Fälligkeit pro Intervall-Aufgabe; die gerade erledigte
+    # Instanz ist im Query noch nicht geflusht und wird daher ausgeschlossen.
+    query = db.query(TaskInstance).filter(
+        TaskInstance.task_id == task.id, TaskInstance.status == "open"
+    )
+    if exclude_instance_id is not None:
+        query = query.filter(TaskInstance.id != exclude_instance_id)
+    if query.first() is not None:
         return
     interval = max(int(task.interval_days or 1), 1)
     next_due = from_date + timedelta(days=interval)
@@ -100,6 +113,16 @@ def _schedule_next_interval(db: Session, task: Task, from_date: date) -> None:
 @router.get("/dashboard")
 def get_dashboard(db: Session = Depends(get_db)):
     return dashboard_buckets(db, date.today())
+
+
+def _instance_active_in_month(task: Task, inst: TaskInstance, today: date) -> bool:
+    """True, wenn die Fälligkeit in den laufenden Kalendermonat fällt."""
+    if task.schedule_type == "annual_window":
+        start, end = recurrence.window_bounds(task, inst.year)
+        month_first = today.replace(day=1)
+        month_last = date(today.year, today.month, _last_day_of_month(today.year, today.month))
+        return start <= month_last and month_first <= end
+    return inst.due_date.year == today.year and inst.due_date.month == today.month
 
 
 def dashboard_sections(db: Session, today: date) -> dict:
@@ -123,6 +146,7 @@ def dashboard_sections(db: Session, today: date) -> dict:
         item["month_based"] = inst.task.schedule_type in ("annual_repeat", "annual_window")
         item["month"] = inst.due_date.month
         item["due_year"] = inst.due_date.year
+        item["in_current_month"] = _instance_active_in_month(inst.task, inst, today)
         items.append(item)
 
     # Dringend: echter Rückstand (überfällig) und datumsgenaue Aufgaben, die
@@ -135,26 +159,23 @@ def dashboard_sections(db: Session, today: date) -> dict:
         ),
         key=lambda i: (i["priority_rank"], i["due_date"]),
     )
+    urgent_ids = {i["instance_id"] for i in urgent}
 
-    month_start = today.replace(day=1)
-    month_end = date(today.year, today.month, _last_day_of_month(today.year, today.month))
     in_month = [
         i
         for i in items
-        if i["month"] == today.month
-        and i["due_year"] == today.year
+        if i["in_current_month"]
         and (
             i["status"] == "upcoming"
             or (i["status"] == "due" and i["month_based"])
         )
-        and i["instance_id"] not in {x["instance_id"] for x in urgent}
+        and i["instance_id"] not in urgent_ids
     ]
     in_month.sort(key=lambda i: (i["priority_rank"], i["due_date"]))
     month_focus = [i for i in in_month if i["priority"] in ("high", "normal")]
     month_rest = [i for i in in_month if i["priority"] == "low"]
 
     month_ids = {i["instance_id"] for i in in_month}
-    urgent_ids = {i["instance_id"] for i in urgent}
     later = sorted(
         (
             i
@@ -171,7 +192,7 @@ def dashboard_sections(db: Session, today: date) -> dict:
         "month_focus": month_focus,
         "month_rest": month_rest,
         "later": later,
-        "overdue_total": len(urgent),
+        "overdue_total": sum(1 for i in items if i["status"] == "overdue"),
     }
 
 
@@ -217,7 +238,7 @@ def complete_instance(instance_id: int, payload: CompletePayload | None = None, 
             completed_by=payload.completed_by if payload else None,
         )
     )
-    _schedule_next_interval(db, inst.task, inst.due_date)
+    _schedule_next_interval(db, inst.task, date.today(), exclude_instance_id=inst.id)
     db.commit()
     return {"ok": True, "instance_id": inst.id, "status": "done"}
 
@@ -228,7 +249,7 @@ def skip_instance(instance_id: int, db: Session = Depends(get_db)):
     if inst.status == "done":
         raise HTTPException(status_code=409, detail="Aufgabe ist bereits erledigt.")
     inst.status = "skipped"
-    _schedule_next_interval(db, inst.task, inst.due_date)
+    _schedule_next_interval(db, inst.task, inst.due_date, exclude_instance_id=inst.id)
     db.commit()
     return {"ok": True, "instance_id": inst.id, "status": "skipped"}
 
@@ -272,20 +293,40 @@ def _instances_in_month(db: Session, month: int, statuses: tuple[str, ...]) -> l
     )
 
 
-def _month_due_for_task(task: Task, month: int, year: int) -> date | None:
-    from ..services.recurrence import parse_repeat_months
+def _window_start_for_month(task: Task, month: int, year: int) -> date | None:
+    """Startdatum des Jahresfensters, das (year, month) abdeckt – auch bei
+    Fenstern über den Jahreswechsel (z. B. November–Februar)."""
+    target_first = date(year, month, 1)
+    target_last = date(year, month, _last_day_of_month(year, month))
+    for window_year in (year - 1, year):
+        start, end = recurrence.window_bounds(task, window_year)
+        if start <= target_last and target_first <= end:
+            return start
+    return None
 
+
+def _month_due_for_task(task: Task, month: int, year: int) -> date | None:
     if task.schedule_type == "annual_repeat":
-        if month not in parse_repeat_months(task.repeat_months):
+        if month not in recurrence.parse_repeat_months(task.repeat_months):
             return None
         day = min(max(int(task.repeat_day or 1), 1), _last_day_of_month(year, month))
         return date(year, month, day)
     if task.schedule_type == "annual_window":
-        start, _ = recurrence.window_bounds(task, year)
-        if start.month == month:
-            return start
-        return None
+        return _window_start_for_month(task, month, year)
     return None
+
+
+def _get_or_create_instance(db: Session, task: Task, due: date) -> TaskInstance:
+    inst = (
+        db.query(TaskInstance)
+        .filter(TaskInstance.task_id == task.id, TaskInstance.due_date == due)
+        .one_or_none()
+    )
+    if inst is None:
+        inst = TaskInstance(task_id=task.id, due_date=due, year=due.year)
+        db.add(inst)
+        db.flush()
+    return inst
 
 
 @router.post("/complete-month/{month}")
@@ -293,35 +334,47 @@ def complete_month(month: int, db: Session = Depends(get_db)):
     if not 1 <= month <= 12:
         raise HTTPException(status_code=422, detail="Monat muss zwischen 1 und 12 liegen.")
     year = date.today().year
-    existing = {
-        (i.task_id, i.due_date): i
-        for i in _instances_in_month(db, month, ("open", "done", "skipped"))
-    }
     completed = 0
     tasks = db.query(Task).filter(Task.active.is_(True)).all()
     for task in tasks:
         due = _month_due_for_task(task, month, year)
         if due is None:
             continue
-        inst = existing.get((task.id, due))
-        if inst is None:
-            inst = TaskInstance(task_id=task.id, due_date=due, year=year, status="done")
-            db.add(inst)
-            db.flush()
-            db.add(TaskCompletion(task_id=task.id, instance_id=inst.id))
-            completed += 1
-        elif inst.status != "done":
-            inst.status = "done"
-            db.add(TaskCompletion(task_id=task.id, instance_id=inst.id))
-            _schedule_next_interval(db, task, due)
-            completed += 1
+        inst = _get_or_create_instance(db, task, due)
+        if inst.status == "done":
+            continue
+        inst.status = "done"
+        db.add(TaskCompletion(task_id=task.id, instance_id=inst.id))
+        completed += 1
     db.commit()
     return {"ok": True, "completed": completed}
 
 
 @router.post("/reopen-month/{month}")
 def reopen_month(month: int, db: Session = Depends(get_db)):
+    if not 1 <= month <= 12:
+        raise HTTPException(status_code=422, detail="Monat muss zwischen 1 und 12 liegen.")
+    year = date.today().year
     instances = _instances_in_month(db, month, ("done", "skipped"))
+    seen = {i.id for i in instances}
+    # Fenster-Aufgaben, deren Fälligkeit (Fensterstart) in einem anderen Monat
+    # liegt, aber in diesen Monat hineinreichen (z. B. Nov–Feb im Januar).
+    for task in db.query(Task).filter(Task.active.is_(True)).all():
+        due = _month_due_for_task(task, month, year)
+        if due is None:
+            continue
+        inst = (
+            db.query(TaskInstance)
+            .filter(
+                TaskInstance.task_id == task.id,
+                TaskInstance.due_date == due,
+                TaskInstance.status.in_(("done", "skipped")),
+            )
+            .one_or_none()
+        )
+        if inst is not None and inst.id not in seen:
+            instances.append(inst)
+            seen.add(inst.id)
     reopened = 0
     for inst in instances:
         inst.status = "open"
@@ -404,33 +457,19 @@ def jahresplan_payload(db: Session, view: str, month: int | None, priority: str,
         priority = "all"
 
     tasks = db.query(Task).filter(Task.active.is_(True)).all()
-    year_start, year_end = date(year, 1, 1), date(year, 12, 31)
     instances = (
         db.query(TaskInstance)
         .join(Task)
-        .filter(Task.active.is_(True), TaskInstance.due_date >= year_start, TaskInstance.due_date <= year_end)
+        .filter(Task.active.is_(True))
         .all()
     )
-    open_by_task_month: dict[tuple[int, int], int] = {}
-    done_by_task_month: dict[tuple[int, int], int] = {}
+    inst_by_due: dict[tuple[int, date], TaskInstance] = {
+        (inst.task_id, inst.due_date): inst for inst in instances
+    }
     overdue_by_task: dict[int, int] = {}
     for inst in instances:
-        key = (inst.task_id, inst.due_date.month)
-        if inst.status == "open":
-            open_by_task_month[key] = inst.id
-            if inst.due_date < today:
-                overdue_by_task[inst.task_id] = overdue_by_task.get(inst.task_id, 0) + 1
-        elif inst.status == "done":
-            done_by_task_month[key] = done_by_task_month.get(key, 0) + 1
-
-    def month_of_window(task: Task, m: int) -> bool:
-        start, end = window_bounds(task, year)
-        cursor = start
-        while cursor <= end:
-            if cursor.month == m:
-                return True
-            cursor += timedelta(days=1)
-        return False
+        if inst.status == "open" and recurrence.status_for(inst.task, inst, today) == "overdue":
+            overdue_by_task[inst.task_id] = overdue_by_task.get(inst.task_id, 0) + 1
 
     def matches_priority(task: Task) -> bool:
         prio = task.priority if task.priority in ("high", "normal", "low") else "normal"
@@ -440,16 +479,21 @@ def jahresplan_payload(db: Session, view: str, month: int | None, priority: str,
             return True
         return prio == priority
 
-    def serialize_item(task: Task, m: int | None) -> dict:
-        key = (task.id, m) if m else (task.id, today.month)
-        open_id = open_by_task_month.get(key)
-        done_cnt = done_by_task_month.get(key, 0)
-        status = "done" if (done_cnt and not open_id) else ("open" if open_id else "planned")
+    def serialize_item(task: Task, inst: TaskInstance | None, window_end: date | None = None) -> dict:
+        if inst is None:
+            status, open_id, done_cnt = "planned", None, 0
+        elif inst.status == "done":
+            status, open_id, done_cnt = "done", None, 1
+        elif inst.status == "skipped":
+            status, open_id, done_cnt = "skipped", None, 0
+        else:
+            status, open_id, done_cnt = "open", inst.id, 0
         prio = task.priority if task.priority in ("high", "normal", "low") else "normal"
-        item = {
+        return {
             "task_id": task.id,
             "title": task.title,
             "description": task.description,
+            "guide": task.guide,
             "area": task.area.slug if task.area else None,
             "area_name": task.area.name if task.area else None,
             "category_name": task.category.name if task.category else None,
@@ -461,11 +505,17 @@ def jahresplan_payload(db: Session, view: str, month: int | None, priority: str,
             "schedule_text": recurrence.human_schedule(task),
             "status": status,
             "estimated_minutes": task.estimated_minutes,
-            "window_end": None,
+            "window_end": window_end.isoformat() if window_end else None,
         }
-        if task.schedule_type == "annual_window":
-            item["window_end"] = window_bounds(task, year)[1].isoformat()
-        return item
+
+    def window_for_month(task: Task, m: int) -> tuple[date, date] | None:
+        first = date(year, m, 1)
+        last = date(year, m, _last_day_of_month(year, m))
+        for window_year in (year - 1, year):
+            start, end = window_bounds(task, window_year)
+            if start <= last and first <= end:
+                return start, end
+        return None
 
     months_out: list[dict] = []
     month_range = range(1, 13) if view == "year" else [month]
@@ -475,27 +525,44 @@ def jahresplan_payload(db: Session, view: str, month: int | None, priority: str,
             if task.schedule_type == "annual_repeat":
                 if m not in parse_repeat_months(task.repeat_months):
                     continue
+                day = min(max(int(task.repeat_day or 1), 1), _last_day_of_month(year, m))
+                due = date(year, m, day)
+                inst = inst_by_due.get((task.id, due))
+                window_end = None
             elif task.schedule_type == "annual_window":
-                if not month_of_window(task, m):
+                window = window_for_month(task, m)
+                if window is None:
                     continue
+                due, window_end = window
+                inst = inst_by_due.get((task.id, due))
             elif task.schedule_type == "one_time" and task.due_date:
-                if task.due_date.month != m:
+                if task.due_date.year != year or task.due_date.month != m:
                     continue
+                inst = inst_by_due.get((task.id, task.due_date))
+                window_end = None
             else:
                 continue
             if not matches_priority(task):
                 continue
-            items.append(serialize_item(task, m))
+            items.append(serialize_item(task, inst, window_end))
         items.sort(key=lambda i: ({"high": 0, "normal": 1, "low": 2}.get(i["priority"], 3), i["title"]))
         months_out.append({"month": m, "name": MONTH_NAMES[m - 1], "items": items})
 
     running = []
     for task in tasks:
-        if task.schedule_type not in ("interval_days", "one_time"):
-            continue
         if not matches_priority(task):
             continue
-        running.append(serialize_item(task, None))
+        if task.schedule_type == "interval_days":
+            task_insts = sorted(
+                (i for i in instances if i.task_id == task.id),
+                key=lambda i: (i.due_date, i.id),
+            )
+            open_insts = [i for i in task_insts if i.status == "open"]
+            inst = min(open_insts, key=lambda i: i.due_date) if open_insts else (task_insts[-1] if task_insts else None)
+            running.append(serialize_item(task, inst))
+        elif task.schedule_type == "one_time" and task.due_date and task.due_date.year != year:
+            inst = inst_by_due.get((task.id, task.due_date))
+            running.append(serialize_item(task, inst))
     running.sort(key=lambda i: i["title"])
 
     all_items = [i for mrow in months_out for i in mrow["items"]] + running
@@ -593,6 +660,28 @@ def import_backup_zip(data: bytes) -> dict:
         config.DB_PATH.with_name(config.DB_PATH.name + suffix).unlink(missing_ok=True)
     os.replace(tmp_db, config.DB_PATH)
     reinitialize()
+    # Backup kann aus einer älteren Version stammen: Schema aktualisieren
+    # und Basisbereiche sicherstellen, bevor die App weiterarbeitet.
+    try:
+        from alembic import command
+        from alembic.config import Config
+
+        root = Path(__file__).resolve().parent.parent.parent
+        cfg = Config(str(root / "alembic.ini"))
+        cfg.set_main_option("script_location", str(root / "app" / "migrations"))
+        command.upgrade(cfg, "head")
+    except Exception as exc:  # pragma: no cover - nur bei defektem Alt-Backup
+        raise HTTPException(
+            status_code=500,
+            detail=f"Backup importiert, aber Migration fehlgeschlagen: {exc}",
+        )
+    from ..db import SessionLocal, seed_base_data
+
+    session = SessionLocal()
+    try:
+        seed_base_data(session)
+    finally:
+        session.close()
     return {
         "ok": True,
         "templates_restored": templates_restored,

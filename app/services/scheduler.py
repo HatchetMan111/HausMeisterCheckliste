@@ -12,9 +12,59 @@ from .. import config
 from . import notifications, recurrence
 
 
+def _expected_due_dates(db, task, today: date, horizon: date) -> set[date]:
+    """Fälligkeitsdaten, die der aktuelle Zeitplan der Aufgabe erwarten lässt."""
+    from ..models import TaskCompletion
+
+    if task.schedule_type == "one_time":
+        return {task.due_date} if task.due_date else set()
+    if task.schedule_type == "interval_days":
+        last = (
+            db.query(TaskCompletion)
+            .filter(TaskCompletion.task_id == task.id)
+            .order_by(TaskCompletion.completed_at.desc())
+            .first()
+        )
+        if last is not None:
+            interval = max(int(task.interval_days or 1), 1)
+            return {last.completed_at.date() + timedelta(days=interval)}
+        occ = recurrence.occurrences(task, today, horizon)
+        return {occ[0]} if occ else set()
+    lookback = today.replace(day=1)
+    expected = set(recurrence.occurrences(task, lookback, horizon))
+    if task.schedule_type == "annual_window":
+        for year in (today.year - 1, today.year):
+            start, end = recurrence.window_bounds(task, year)
+            if start < lookback <= end:
+                expected.add(start)
+    return expected
+
+
+def reconcile_instances_for_task(db, task, today: date | None = None, horizon_days: int | None = None) -> int:
+    """Entfernt offene Instanzen, die nach einer Zeitplan-Änderung nicht mehr
+    passen. Erledigte/übersprungene Instanzen (Verlauf) bleiben unberührt."""
+    from ..models import TaskInstance
+
+    today = today or date.today()
+    horizon_days = horizon_days or config.INSTANCE_HORIZON_DAYS
+    expected = _expected_due_dates(db, task, today, today + timedelta(days=horizon_days))
+    removed = 0
+    for inst in (
+        db.query(TaskInstance)
+        .filter(TaskInstance.task_id == task.id, TaskInstance.status == "open")
+        .all()
+    ):
+        if inst.due_date not in expected:
+            db.delete(inst)
+            removed += 1
+    return removed
+
+
 def ensure_instances_for_task(db, task, today: date | None = None, horizon_days: int | None = None) -> int:
     from ..models import TaskCompletion, TaskInstance
 
+    if not task.active:
+        return 0
     today = today or date.today()
     horizon_days = horizon_days or config.INSTANCE_HORIZON_DAYS
     horizon = today + timedelta(days=horizon_days)
@@ -117,7 +167,7 @@ def run_daily(db, today: date | None = None) -> dict:
                 db,
                 {
                     "title": "Hausmeister: fällige Wartungen",
-                    "body": f"{len(items)} Aufgabe(n) fällig oder überfällig.",
+                    "body": f"{len(items)} Aufgabe(n) fällig, überfällig oder demnächst dran.",
                     "url": "/",
                 },
             )

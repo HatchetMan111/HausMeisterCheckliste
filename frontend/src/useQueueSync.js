@@ -11,5 +11,5 @@ export function useReloadKey() {
     window.addEventListener("hausmeister:queuesynced", handler);
     return () => window.removeEventListener("hausmeister:queuesynced", handler);
   }, []);
-  return dataVersion + syncTick;
+  return `${dataVersion}:${syncTick}`;
 }

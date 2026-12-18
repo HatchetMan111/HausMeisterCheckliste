@@ -90,6 +90,13 @@ def test_checklist_import_upsert_by_slug(db):
     check_path = root / "data" / "templates" / "checklist.json"
     first = import_checklist.run_import(check_path)
     assert first["created"] > 20
+    from app.db import SessionLocal
+    from app.models import Task as TaskModel
+
+    session = SessionLocal()
+    checklist_tasks = session.query(TaskModel).filter(TaskModel.slug == "dachrinnen-reinigen").all()
+    assert checklist_tasks and checklist_tasks[0].guide
+    session.close()
 
     second = import_checklist.run_import(check_path)
     assert second["created"] == 0

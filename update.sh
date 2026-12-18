@@ -7,6 +7,7 @@ LOG_FILE="/var/log/hausmeister-update-$(date +%Y%m%d-%H%M%S).log"
 exec > >(tee -a "$LOG_FILE") 2>&1
 
 info()  { printf '\033[1;32m[INFO]\033[0m %s\n' "$*"; }
+warn()  { printf '\033[1;33m[WARN]\033[0m %s\n' "$*"; }
 fail()  { printf '\033[1;31m[FEHLER]\033[0m %s\n' "$*"; }
 
 on_error() {
@@ -27,6 +28,18 @@ if [[ ! -d "$APP_DIR/.git" ]]; then
   exit 1
 fi
 
+if [[ -f "$APP_DIR/.env" ]]; then
+  set -a
+  # shellcheck disable=SC1091
+  . "$APP_DIR/.env"
+  set +a
+fi
+DATA_DIR_EFFECTIVE="${HAUSMEISTER_DATA_DIR:-$APP_DIR/data}"
+BACKUP_DIR_EFFECTIVE="${HAUSMEISTER_BACKUP_DIR:-$DATA_DIR_EFFECTIVE/backups}"
+APP_URL_EFFECTIVE="${HAUSMEISTER_APP_URL:-https://hausmeister.local}"
+SITE_NAME="${APP_URL_EFFECTIVE#https://}"
+SITE_NAME="${SITE_NAME%%/*}"
+
 CURRENT=$(git -C "$APP_DIR" describe --tags --exact-match 2>/dev/null || git -C "$APP_DIR" rev-parse --short HEAD)
 info "Aktuelle Version: $CURRENT"
 
@@ -43,7 +56,11 @@ if [[ "$LATEST" == "$CURRENT" ]]; then
 fi
 
 info "Vor dem Update: Datenbank sichern …"
-"$APP_DIR/venv/bin/python" - <<PYEOF
+runuser -u hausmeister -- env \
+  HAUSMEISTER_DATA_DIR="$DATA_DIR_EFFECTIVE" \
+  HAUSMEISTER_BACKUP_DIR="$BACKUP_DIR_EFFECTIVE" \
+  HOME="/home/hausmeister" \
+  "$APP_DIR/venv/bin/python" - <<'PYEOF'
 from app.config import ensure_dirs
 from app.services.scheduler import backup_db
 ensure_dirs()
@@ -58,8 +75,19 @@ if [[ -f "$APP_DIR/requirements.txt" ]]; then
 fi
 
 info "Migrationen anwenden …"
-runuser -u hausmeister -- env HAUSMEISTER_DATA_DIR="$APP_DIR/data" \
+runuser -u hausmeister -- env HAUSMEISTER_DATA_DIR="$DATA_DIR_EFFECTIVE" \
   "$APP_DIR/venv/bin/alembic" -c "$APP_DIR/alembic.ini" upgrade head
+
+if [[ -f "$APP_DIR/data/templates/jahresplan.json" ]]; then
+  info "Aufgabenbibliothek aktualisieren (neue Aufgaben & Anleitungen) …"
+  if runuser -u hausmeister -- env HAUSMEISTER_DATA_DIR="$DATA_DIR_EFFECTIVE" \
+    "$APP_DIR/venv/bin/python" "$APP_DIR/scripts/import_checklist.py" \
+    "$APP_DIR/data/templates/jahresplan.json"; then
+    info "Aufgabenbibliothek aktualisiert."
+  else
+    warn "Aufgabenbibliothek konnte nicht automatisch importiert werden – manuell prüfen."
+  fi
+fi
 
 systemctl restart hausmeister
 
@@ -68,8 +96,8 @@ for _ in $(seq 1 30); do
   if curl -fsS http://127.0.0.1:8080/health >/dev/null 2>&1; then break; fi
   sleep 1
 done
-if curl -fsS https://hausmeister.local/health >/dev/null 2>&1 \
-  || curl -fsS --resolve hausmeister.local:443:127.0.0.1 https://hausmeister.local/health >/dev/null 2>&1; then
+if curl -fsS "https://$SITE_NAME/health" >/dev/null 2>&1 \
+  || curl -fsS --resolve "$SITE_NAME:443:127.0.0.1" "https://$SITE_NAME/health" >/dev/null 2>&1; then
   info "Health-Check OK."
 else
   fail "Health-Check fehlgeschlagen – Dienste prüfen (systemctl status hausmeister)."

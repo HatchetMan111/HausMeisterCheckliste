@@ -4,9 +4,11 @@ import { api, MONTH_NAMES } from "../api.js";
 import { useCompleteActions } from "../complete.jsx";
 import { DashboardRow, SectionCard } from "../components/ui.jsx";
 import { useReloadKey } from "../useQueueSync.js";
+import { useToast } from "../toast.jsx";
 
 export default function Dashboard() {
-  const { complete, skip } = useCompleteActions();
+  const { complete, skip, bump } = useCompleteActions();
+  const showToast = useToast();
   const reloadKey = useReloadKey();
   const [sections, setSections] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -28,14 +30,14 @@ export default function Dashboard() {
     setBusy(true);
     try {
       const res = await api.post("/api/maintenance/skip-all-overdue");
-      setSections((s) => ({ ...s, urgent: [], overdue_total: 0 }));
-      alert(`${res.skipped} überfällige Aufgaben übersprungen.`);
+      showToast(`${res.skipped} überfällige Aufgaben übersprungen.`);
+      bump();
     } catch (err) {
-      setError(err.message);
+      showToast(err.message, true);
     } finally {
       setBusy(false);
     }
-  }, [sections]);
+  }, [sections, showToast, bump]);
 
   if (error) return <div className="card flash error">{error}</div>;
   if (!sections) return <p className="empty">Lade Übersicht …</p>;
@@ -62,7 +64,7 @@ export default function Dashboard() {
 
       {sections.overdue_total >= 10 && (
         <div className="card onboard-panel">
-          <h3>🧹 Viel Rückstand entdeckt ({sections.overdue_total})</h3>
+          <h3>🧹 Viel Rückstand entdeckt ({sections.overdue_total} überfällig)</h3>
           <p>
             Kommt das von einer Erstinstallation oder Migration? Alte Monate kannst du bequem im{" "}
             <Link to="/jahresplan">Jahresplan</Link> je Monat abhaken – oder alle überfälligen
@@ -104,7 +106,7 @@ export default function Dashboard() {
                   key={item.instance_id}
                   item={item}
                   busy={busy}
-                  onComplete={(it) => complete(it.instance_id)}
+                  onComplete={(it) => complete(it.instance_id, it.title)}
                   onSkip={(it) => skip(it.instance_id)}
                 />
               ))}

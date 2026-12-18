@@ -11,6 +11,29 @@ export function TipBadge() {
   return <span className="badge tip">💡 Smart-Tipp</span>;
 }
 
+// Aufklappbare Kurzanleitung ("So geht's") zu einer Aufgabe.
+export function GuideDetails({ guide }) {
+  if (!guide) return null;
+  const lines = guide
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  return (
+    <details className="guide">
+      <summary>📖 So geht's</summary>
+      {lines.length > 1 ? (
+        <ol className="guide-steps">
+          {lines.map((line, index) => (
+            <li key={index}>{line.replace(/^\d+[.)]\s*/, "")}</li>
+          ))}
+        </ol>
+      ) : (
+        <p className="guide-text">{guide}</p>
+      )}
+    </details>
+  );
+}
+
 export function StatusLine({ item }) {
   if (item.status === "overdue") {
     return <span className="dot dot-red">🔴 überfällig seit {formatDate(item.due_date)}</span>;
@@ -63,6 +86,7 @@ export function DashboardRow({ item, onComplete, onSkip, busy }) {
           <MetaLine item={item} />
         </span>
         {item.description && <span className="task-desc">{item.description}</span>}
+        <GuideDetails guide={item.guide} />
       </div>
       <div className="task-actions">
         <PriorityChip priority={item.priority} />
@@ -87,11 +111,15 @@ export function DashboardRow({ item, onComplete, onSkip, busy }) {
 export function PlanRow({ item }) {
   const { complete } = useCompleteActions();
   const [busy, setBusy] = useState(false);
+  const status = item.status;
   return (
-    <li className={"task-item prio-" + item.priority}>
+    <li className={"task-item prio-" + item.priority + (status === "skipped" ? " skipped" : "")}>
       <div className="task-info">
-        <span className="task-title">{item.title}</span>
+        <span className="task-title">
+          <TaskIcon area={item.area} /> {item.title}
+        </span>
         {item.description && <span className="task-desc">{item.description}</span>}
+        <GuideDetails guide={item.guide} />
         <span className="task-meta">
           {item.area_name || "—"}
           {item.category_name ? ` · ${item.category_name}` : ""}
@@ -105,8 +133,10 @@ export function PlanRow({ item }) {
       <div className="task-actions">
         <PriorityChip priority={item.priority} />
         {item.is_tip && <TipBadge />}
-        {item.status === "done" ? (
+        {status === "done" ? (
           <span className="badge ok">✓ erledigt</span>
+        ) : status === "skipped" ? (
+          <span className="badge skipped">⤼ übersprungen</span>
         ) : item.open_id ? (
           <button
             type="button"
@@ -114,7 +144,7 @@ export function PlanRow({ item }) {
             disabled={busy}
             onClick={async () => {
               setBusy(true);
-              await complete(item.open_id);
+              await complete(item.open_id, item.title);
               setBusy(false);
             }}
           >

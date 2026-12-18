@@ -21,6 +21,12 @@ def meta(db: Session = Depends(get_db)):
         "push_enabled": config.PUSH_ENABLED,
         "areas": [{"slug": a.slug, "name": a.name} for a in areas],
         "categories": [
-            {"slug": c.slug, "name": c.name, "area_id": c.area_id} for c in categories
+            {
+                "slug": c.slug,
+                "name": c.name,
+                "area_id": c.area_id,
+                "area": c.area.slug if c.area else None,
+            }
+            for c in categories
         ],
     }

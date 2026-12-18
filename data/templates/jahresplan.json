@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "jahresplan",
-  "note": "Jahres-Wartungsplan nach Monaten. Prioritaeten: high=Wichtig, normal=Empfohlen, low=Optional. source=tip markiert Smart-Home-/Sensorik-Tipps (Ansichtsfilter 'Smart-Tipp').",
+  "note": "Jahres-Wartungsplan nach Monaten mit Kurzanleitungen. Prioritaeten: high=Wichtig, normal=Empfohlen, low=Optional. source=tip markiert Smart-Home-/Sensorik-Tipps.",
   "areas": [
     {
       "slug": "haus",
@@ -22,6 +22,10 @@
     {
       "slug": "sicherheit",
       "name": "Sicherheit"
+    },
+    {
+      "slug": "auto",
+      "name": "Auto"
     }
   ],
   "categories": [
@@ -149,6 +153,11 @@
       "slug": "feuerloescher",
       "name": "Feuerlöscher",
       "area": "sicherheit"
+    },
+    {
+      "slug": "kfz",
+      "name": "KFZ-Wartung",
+      "area": "auto"
     }
   ],
   "tasks": [
@@ -162,7 +171,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         9
-      ]
+      ],
+      "guide": "1. Obst bei trockenem Wetter vorsichtig pflücken und nur unbeschädigte Früchte einlagern.\n2. Kisten einschichtig oder mit Polster auslegen, kühl (2–5 °C) und gut belüftet lagern.\n3. Regelmäßig auf Druckstellen und Fäulnis kontrollieren und kranke Früchte sofort aussortieren."
     },
     {
       "slug": "aussenanstrich-schaden",
@@ -174,7 +184,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         3
-      ]
+      ],
+      "guide": "1. Außenwände, Fensterrahmen und Holzbauteile auf Lackschäden, Risse und Fäule absuchen.\n2. Stellen markieren und Fotos für die Dokumentation machen.\n3. Kleinere Schäden bei trockenem Wetter ausbessern, größere durch Fachbetrieb prüfen lassen."
     },
     {
       "slug": "aussenfarbe-holzteile-fruehjahr",
@@ -186,7 +197,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         4
-      ]
+      ],
+      "guide": "1. Trockenes, mildes Wetter (über 10 °C) abwarten und Holzteile reinigen.\n2. Lose Altanstriche und Schmutz mit Bürste abtragen.\n3. UV-Schutzlasur oder Wetterschutzfarbe dünn nach Herstellerangabe auftragen und trocknen lassen."
     },
     {
       "slug": "aussenleitungen-gartensteckdosen",
@@ -198,7 +210,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         4
-      ]
+      ],
+      "guide": "1. Nach dem Winter alle Außenleitungen, Steckdosen und Kabeltrommeln auf Feuchteschäden und Risse prüfen.\n2. FI-Schutzschalter über die Prüftaste testen und Auslösung kontrollieren.\n3. Defekte Dichtungen oder beschädigte Kabel sofort vom Fachbetrieb ersetzen lassen."
     },
     {
       "slug": "aussenwasserhaehne-winter",
@@ -210,7 +223,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         10
-      ]
+      ],
+      "guide": "1. Außenwasserhähne schließen und Entleerungsschieber im Keller öffnen.\n2. Einen Außenhahn öffnen, damit Restwasser aus der Leitung entweichen kann.\n3. Schläuche abnehmen und frostfrei lagern – Hähne offen lassen."
     },
     {
       "slug": "aussenwasserzaehler-ablesen",
@@ -222,7 +236,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         2
-      ]
+      ],
+      "guide": "1. Außenwasserzähler ablesen und Zählerstand mit Datum notieren.\n2. Stand mit dem Vorjahr bzw. der letzten Abrechnung vergleichen.\n3. Auffällige Abweichungen dokumentieren und ggf. auf Lecks prüfen."
     },
     {
       "slug": "beete-anlegen-fruehjahrsblueher",
@@ -234,7 +249,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         4
-      ]
+      ],
+      "guide": "1. Beetfläche lockern, Unkraut entfernen und Kompost einarbeiten.\n2. Frühjahrsblüher-Zwiebeln setzen, falls im Herbst nicht geschehen; empfindliche Pflanzen erst nach den Eisheiligen einpflanzen.\n3. Angießen und bei Nachtfrost mit Vlies abdecken."
     },
     {
       "slug": "beetpflanzen-nach-eisheiligen",
@@ -246,7 +262,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         5
-      ]
+      ],
+      "guide": "1. Nach den Eisheiligen (Mitte Mai) Beetfläche vorbereiten und Pflanzen abhärten.\n2. Tomaten, Zucchini, Paprika und Basilikum mit ausreichend Abstand einsetzen.\n3. Anschließend gut angießen und bei kühlen Nächten schützen."
     },
     {
       "slug": "beetpflanzen-zurueckschneiden",
@@ -258,7 +275,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         9
-      ]
+      ],
+      "guide": "1. Mehrjährige Stauden zurücknehmen und abgestorbene Pflanzenteile entfernen.\n2. Einjährige Sommerblumen ausgraben und auf den Kompost geben.\n3. Den Boden mit Kompost oder Mulch abdecken."
     },
     {
       "slug": "bewaesserung-inbetriebnahme-jahr",
@@ -270,7 +288,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         4
-      ]
+      ],
+      "guide": "1. Bei frostfreiem Wetter Wasserzufuhr langsam öffnen und Leitungen langsam befüllen.\n2. Alle Ventile, Düsen und Tropfer auf Funktion und Dichtigkeit prüfen.\n3. Steuerung programmieren und einen Testlauf starten."
     },
     {
       "slug": "bewaesserung-wetterdaten",
@@ -283,7 +302,8 @@
       "repeat_months": [
         4
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Wetterstation bzw. Regen- und Bodenfeuchtesensor in der Bewässerungssteuerung anmelden.\n2. Zeitpläne anhand der Wetterdaten begrenzen (Regenpause, bedarfsgerechte Laufzeit).\n3. Einen Testlauf über die App auslösen und die Bewässerung beobachten."
     },
     {
       "slug": "bewaesserung-winterfest-jahr",
@@ -295,7 +315,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         9
-      ]
+      ],
+      "guide": "1. Wasserzufuhr absperren und Leitungen vollständig entleeren (Ausblasen mit Kompressor).\n2. Ventile und Steuergerät vom Netz trennen bzw. schützen.\n3. Düsen und Steuergerät frostfrei lagern."
     },
     {
       "slug": "bewegungsmelder-kurze-tage",
@@ -308,7 +329,8 @@
       "repeat_months": [
         10
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Dämmerungsschalter und Einschaltzeiten der Außenbeleuchtung an die früher einsetzende Dunkelheit anpassen.\n2. Empfindlichkeit der Bewegungsmelder testen, damit Wege und Eingang sicher erfasst werden.\n3. Leuchtmittel auf Funktion prüfen."
     },
     {
       "slug": "blitzschutz-pruefen-lassen",
@@ -320,7 +342,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         5
-      ]
+      ],
+      "guide": "1. Fachbetrieb für Blitzschutz mit der Prüfung beauftragen (Intervall alle 2–4 Jahre).\n2. Erdungswiderstand, Ableitungen und Fangeinrichtungen messen lassen.\n3. Prüfbericht und Auffälligkeiten ablegen."
     },
     {
       "slug": "co-melder-jahrestest",
@@ -332,7 +355,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         12
-      ]
+      ],
+      "guide": "1. Testtaste jedes CO-Melders drücken und Alarmton abwarten.\n2. Anzeige auf Fehler prüfen und Batteriestand kontrollieren.\n3. Melder bei Bedarf reinigen (nicht mit Lösungsmitteln) und Testdatum notieren."
     },
     {
       "slug": "co-melder-monatstest",
@@ -344,7 +368,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         1
-      ]
+      ],
+      "guide": "1. Testtaste des CO-Melders mindestens 3 Sekunden drücken.\n2. Lautstärke und Displayanzeige prüfen.\n3. Bei Fehlermeldung oder leerer Batterie sofort handeln."
     },
     {
       "slug": "dach-schneelasten",
@@ -356,7 +381,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         1
-      ]
+      ],
+      "guide": "1. Vom Boden aus die Schneehöhe auf dem Dach abschätzen (Faustregel: ab ca. 80 kg/m² kritisch).\n2. Bei Flachdächern und älteren Dächern besonders auf Dachrinnen und Ableitungen achten.\n3. Bei kritischer Last Fachbetrieb oder Räumdienst mit dem vorsichtigen Abräumen beauftragen – nie selbst aufs Dach."
     },
     {
       "slug": "dachflaechenfenster-dichtigkeit",
@@ -368,7 +394,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         6
-      ]
+      ],
+      "guide": "1. Nach Regen von innen auf Feuchtigkeitsspuren an Dachflächenfenstern achten.\n2. Gummirahmen und Eindeckrahmen von außen auf Risse, Verschmutzung und Verformung prüfen.\n3. Dichtungen bei Bedarf reinigen oder ersetzen und Abdichtung fachgerecht erneuern."
     },
     {
       "slug": "dachinspektion-nach-winter",
@@ -380,7 +407,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         3
-      ]
+      ],
+      "guide": "1. Dach von außen mit Fernglas oder sicherem Standort sichten.\n2. Ziegel auf Beschädigungen, Moos, Schneeschutzgitter und Blitzschutz prüfen.\n3. Schäden fotografieren und ggf. Dachdecker beauftragen."
     },
     {
       "slug": "dachrinnen-finale-reinigung",
@@ -392,7 +420,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         11
-      ]
+      ],
+      "guide": "1. Nach dem Laubfall Dachrinnen und Fallrohre noch einmal komplett reinigen.\n2. Schneeschutzgitter auf festen Sitz prüfen.\n3. Wasserprobe machen und prüfen, ob alles frei abläuft."
     },
     {
       "slug": "dachrinnen-frostschaden",
@@ -404,7 +433,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         2
-      ]
+      ],
+      "guide": "1. Vor der Schneeschmelze Rinnen und Fallrohre von Eis und Laub befreien.\n2. Fallrohre und Rohrschellen auf Risse, Verformungen und Undichtigkeiten prüfen.\n3. Schäden dokumentieren und vor der nächsten Regenperiode beheben."
     },
     {
       "slug": "dachrinnen-herbstlaub",
@@ -416,7 +446,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         10
-      ]
+      ],
+      "guide": "1. Dachrinnen von Laub und Schmutz befreien, dabei Handschuhe und sicheren Stand nutzen.\n2. Fallrohre durchspülen und Abläufe auf Durchfluss prüfen.\n3. Halterungen und Rinnen auf Beschädigungen kontrollieren."
     },
     {
       "slug": "einbruchalarm-kameras-sichtfeld",
@@ -429,7 +460,8 @@
       "repeat_months": [
         5
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Kamerabilder und Bewegungsmelder in der App bzw. am Monitor prüfen.\n2. Von Laub oder Ästen verdeckte Sichtfelder freischneiden und Kameras neu ausrichten.\n3. Testaufnahme auslösen und Alarmkette testen."
     },
     {
       "slug": "einbruchschutz-kontrolle-august",
@@ -441,7 +473,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         8
-      ]
+      ],
+      "guide": "1. Schlösser, Sicherheitsbeschläge und Scharniere an Türen und Fenstern prüfen.\n2. Bewegungsmelder-Empfindlichkeit testen und Beleuchtung kontrollieren.\n3. Schwachstellen notieren und ggf. nachrüsten lassen."
     },
     {
       "slug": "einbruchschutz-urlaubszeit",
@@ -453,7 +486,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         7
-      ]
+      ],
+      "guide": "1. Licht per Timer zu variablen Zeiten schalten.\n2. Nachbarn um Briefkastenleerung und Zuschauen bitten.\n3. Fenster und Türen sichern, Wertsachen verstauen und keine Anwesenheit in sozialen Medien posten."
     },
     {
       "slug": "einfahrt-pflaster-frostschaden",
@@ -465,7 +499,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         4
-      ]
+      ],
+      "guide": "1. Einfahrt und Pflaster auf Risse, Setzungen und lose Steine absuchen.\n2. Lose Fugen reinigen und mit Fugenmörtel bzw. Splitt erneuern.\n3. Stolperkanten markieren und abstellen."
     },
     {
       "slug": "energieverbrauch-halbjahr",
@@ -477,7 +512,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         6
-      ]
+      ],
+      "guide": "1. Zählerstände für Strom, Wasser und Gas/Heizung ablesen und fotografieren.\n2. Verbrauch mit dem Vorjahreswert und dem Vorhalbjahr vergleichen.\n3. Auffällige Abweichungen notieren und Ursachen prüfen."
     },
     {
       "slug": "energieverbrauch-jahresauswertung",
@@ -489,7 +525,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         12
-      ]
+      ],
+      "guide": "1. Zählerstände zum Jahresende ablesen und in einer Tabelle festhalten.\n2. Jahresverbrauch mit dem Vorjahr vergleichen.\n3. Einsparpotenziale und nächste Schritte ableiten."
     },
     {
       "slug": "energieverbrauch-januar-auswerten",
@@ -501,7 +538,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         2
-      ]
+      ],
+      "guide": "1. Zählerstand zum Jahresbeginn notieren.\n2. Wert mit dem Vorjahr vergleichen und Abweichungen dokumentieren.\n3. Ggf. Abschläge oder Tarif prüfen."
     },
     {
       "slug": "ernte-lagerung",
@@ -513,7 +551,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         7
-      ]
+      ],
+      "guide": "1. Obst und Gemüse bei trockenem Wetter ernten.\n2. Druckstellen und faulige Stellen aussortieren, nur gesunde Ware einlagern.\n3. Lager kühl, dunkel und gut belüftet halten und regelmäßig kontrollieren."
     },
     {
       "slug": "erste-hilfe-set-pruefen",
@@ -525,7 +564,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         12
-      ]
+      ],
+      "guide": "1. Verbandkasten öffnen und Verfallsdaten aller Materialien prüfen.\n2. Fehlendes und Abgelaufenes ersetzen.\n3. Standort prüfen, damit das Set schnell erreichbar bleibt."
     },
     {
       "slug": "fassade-frostschaden",
@@ -537,7 +577,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         2
-      ]
+      ],
+      "guide": "1. Fassade nach dem Winter auf Risse und abgeplatzte Stellen absuchen.\n2. Schäden fotografieren und dokumentieren.\n3. Bei Tauwetter und frostfreiem Wetter ausbessern oder Fachbetrieb beauftragen."
     },
     {
       "slug": "fassade-trockenrisse",
@@ -549,7 +590,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         7
-      ]
+      ],
+      "guide": "1. Putz, Fugen und Anschlüsse auf Risse und Ausblühungen prüfen.\n2. Rissbreite und Verlauf dokumentieren.\n3. Vor dem Herbst bei trockenem Wetter fachgerecht schließen."
     },
     {
       "slug": "fassadenrisse-herbst",
@@ -561,7 +603,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         8
-      ]
+      ],
+      "guide": "1. Fassadenrisse reinigen und entstauben.\n2. Bei trockenem Wetter mit geeignetem Acryl, Silikon oder Reparaturmörtel abdichten.\n3. Überstreichbarkeit und Aushärtung beachten."
     },
     {
       "slug": "fenster-fruehjahrsreinigung",
@@ -573,7 +616,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         3
-      ]
+      ],
+      "guide": "1. Fenster, Rahmen und Fensterbänke gründlich reinigen.\n2. Dichtungen auf Verschleiß, Risse und Schimmel prüfen.\n3. Beschädigte Dichtungen pflegen oder austauschen."
     },
     {
       "slug": "fenster-tuerdichtungen-erneuern",
@@ -585,7 +629,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         10
-      ]
+      ],
+      "guide": "1. Undichtigkeiten an Fenstern und Türen lokalisieren (Zugluft, Lichtspalt, Feuchtespuren).\n2. Alte, spröde Dichtungen entfernen und Rahmen reinigen.\n3. Neue Dichtprofile passend einsetzen und Schließdruck prüfen."
     },
     {
       "slug": "feuerloescher-jahrespruefung",
@@ -597,7 +642,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         8
-      ]
+      ],
+      "guide": "1. Druckanzeige und Plombierung jedes Feuerlöschers kontrollieren.\n2. Standort, Halterung und Zugänglichkeit prüfen.\n3. Fachwartung alle 2 Jahre einplanen und Nachweis ablegen."
     },
     {
       "slug": "frostschutz-rohre",
@@ -609,7 +655,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         11
-      ]
+      ],
+      "guide": "1. Freiliegende Wasserrohre in Garage, Keller und Außenwänden lokalisieren.\n2. Rohre mit Dämmmaterial umwickeln.\n3. Bei Frostgefahr Heizkabel oder Frostwächter installieren und Funktion testen."
     },
     {
       "slug": "garagentor-carport-kontrolle",
@@ -621,7 +668,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         3
-      ]
+      ],
+      "guide": "1. Garagentor, Federn, Führungsschienen und Schlösser auf Verschleiß prüfen.\n2. Scharniere und bewegliche Teile ölen.\n3. Beleuchtung und eventuelle Automatik testen."
     },
     {
       "slug": "garten-jahresplanung",
@@ -633,7 +681,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         12
-      ]
+      ],
+      "guide": "1. Garten und Beete sichten und Notizen zu Neugestaltungen sammeln.\n2. Größere Baumfällungen und Pflanzungen für die nächste Saison planen (Naturschutzfristen beachten).\n3. Benötigte Pflanzen, Material und Termine notieren."
     },
     {
       "slug": "gartengeraete-instand-setzen",
@@ -645,7 +694,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         3
-      ]
+      ],
+      "guide": "1. Gartengeräte reinigen und auf Schäden prüfen.\n2. Metallteile ölen, Klingen schärfen und Griffe kontrollieren.\n3. Akkus laden und Werkzeuge geordnet verstauen."
     },
     {
       "slug": "gartengeraete-winterfest-lagern",
@@ -657,7 +707,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         10
-      ]
+      ],
+      "guide": "1. Geräte gründlich reinigen und vollständig trocknen lassen.\n2. Kraftstoff aus Rasenmäher und Motorsäge ablassen oder Stabilisator zugeben.\n3. Metallteile ölen und Geräte frostfrei lagern."
     },
     {
       "slug": "gartengeraete-winterschaden",
@@ -669,7 +720,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         2
-      ]
+      ],
+      "guide": "1. Gartengeräte nach dem Winter auf Schäden und Rost prüfen.\n2. Benötigte Ersatzteile frühzeitig bestellen.\n3. Reparaturen planen und ggf. Fachwerkstatt beauftragen."
     },
     {
       "slug": "gartenmoebel-reinigen",
@@ -681,7 +733,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         4
-      ]
+      ],
+      "guide": "1. Gartenmöbel aus dem Winterlager holen und reinigen.\n2. Holzmöbel ölen, Metallteile auf Rost prüfen.\n3. Polster und Kissen auf Schimmel prüfen und auslüften."
     },
     {
       "slug": "gartenstrom-niedervolt",
@@ -693,7 +746,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         7
-      ]
+      ],
+      "guide": "1. Gartenleitungen und Niedervoltkabel auf Beschädigungen durch Mähen oder Graben prüfen.\n2. Steckverbindungen und Trafo auf Feuchtigkeit kontrollieren.\n3. Defekte Kabel sofort ersetzen."
     },
     {
       "slug": "hausnummer-wegleuchten",
@@ -705,7 +759,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         7
-      ]
+      ],
+      "guide": "1. Hausnummernbeleuchtung und Wegleuchten am Abend testen.\n2. Defekte Leuchtmittel und Zeitschaltungen prüfen.\n3. Leuchten reinigen und Ausrichtung optimieren."
     },
     {
       "slug": "hecken-herbstschnitt",
@@ -717,7 +772,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         10
-      ]
+      ],
+      "guide": "1. Vogelnistzeit abwarten (starker Schnitt ab 1. Oktober erlaubt).\n2. Hecken und Sträucher in Form schneiden und Schnittgut abfahren.\n3. Nistplätze vorher kontrollieren."
     },
     {
       "slug": "hecken-leichte-formkorrekturen",
@@ -729,7 +785,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         4
-      ]
+      ],
+      "guide": "1. Im Zeitraum März–September nur leichte Formkorrekturen an Nadelgehölzen vornehmen.\n2. Starke Rückschnitte verschieben.\n3. Auf brütende Vögel achten und abbrechen, falls Nester entdeckt werden."
     },
     {
       "slug": "hecken-schnittverbot-august",
@@ -741,7 +798,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         8
-      ]
+      ],
+      "guide": "1. Im August keine starken Hecken- oder Strauchschnitte durchführen (gesetzliches Verbot 1. März–30. September).\n2. Nur leichte Pflegekorrekturen an Nadelgehölzen erlauben.\n3. Rückschnitt auf Oktober verschieben."
     },
     {
       "slug": "heizkoerper-entlueften-november",
@@ -753,7 +811,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         11
-      ]
+      ],
+      "guide": "1. Heizungsanlage auf Betriebsdruck prüfen.\n2. Entlüftungsventil an jedem Heizkörper mit Schlüssel öffnen, bis kein Zischen mehr kommt und Wasser austritt.\n3. Ventil schließen, Druck nachprüfen und ggf. Wasser nachfüllen."
     },
     {
       "slug": "heizkostenspiegel-vorbereiten",
@@ -765,7 +824,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         11
-      ]
+      ],
+      "guide": "1. Zählerstände für Gas/Öl/Pellets ablesen und notieren.\n2. Werte in den Heizkostenspiegel eintragen.\n3. Verbrauch mit dem Vorjahr vergleichen."
     },
     {
       "slug": "heizlastberechnung-beauftragen",
@@ -777,7 +837,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         2
-      ]
+      ],
+      "guide": "1. Energieberater oder Heizungsfachbetrieb für eine Heizlastberechnung anfragen.\n2. Grundrisse, Flächen und Sanierungsstand bereitstellen.\n3. Angebote vergleichen und Termin vereinbaren."
     },
     {
       "slug": "heizoel-pellets-bestellen",
@@ -789,7 +850,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         9
-      ]
+      ],
+      "guide": "1. Vorrat und Verbrauch der letzten Saison prüfen.\n2. Angebote für Heizöl oder Pellets einholen und Liefertermin vor der Saison vereinbaren.\n3. Tank bzw. Lager auf freie Kapazität prüfen."
     },
     {
       "slug": "heizoel-pellets-vorrat-pruefen",
@@ -801,7 +863,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         1
-      ]
+      ],
+      "guide": "1. Füllstand von Heizöl bzw. Pellets ablesen.\n2. Bei unter 30 % Restmenge rechtzeitig nachbestellen.\n3. Lieferzeiten und Lagerplatz berücksichtigen."
     },
     {
       "slug": "heizung-effizienz-pruefen",
@@ -813,7 +876,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         1
-      ]
+      ],
+      "guide": "1. Heizungsfilter reinigen und Heizkörper entlüften.\n2. Anlagendruck prüfen und bei Bedarf auffüllen.\n3. Vorlauf- und Rücklauftemperaturen kontrollieren und auffällige Werte dokumentieren."
     },
     {
       "slug": "heizung-jahresreport",
@@ -826,7 +890,8 @@
       "repeat_months": [
         12
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Verbrauch, Laufzeiten und Taktung der Heizungsanlage aus der Steuerung auslesen.\n2. Werte mit dem Vorjahr vergleichen.\n3. Optimierungspotenziale für Modernisierung und Heizlastberechnung notieren."
     },
     {
       "slug": "heizung-saison-monitoring-start",
@@ -839,7 +904,8 @@
       "repeat_months": [
         9
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Monitoring der Heizungsanlage aktivieren bzw. Datenlogger prüfen.\n2. Taktung und Laufzeiten über einige Tage beobachten.\n3. Auffälligkeiten dokumentieren und mit Vorjahren vergleichen."
     },
     {
       "slug": "heizung-sommerbetrieb",
@@ -851,7 +917,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         4
-      ]
+      ],
+      "guide": "1. Warmwasser-Vorhaltetemperatur prüfen (mind. 60 °C gegen Legionellen).\n2. Zirkulationspumpe auf bedarfsgerechten Betrieb einstellen.\n3. Heizkörper-Thermostate schließen und Heizung auf Sommerbetrieb schalten."
     },
     {
       "slug": "heizung-taktprotokoll-november",
@@ -864,7 +931,8 @@
       "repeat_months": [
         11
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Schalt- und Taktzeiten der Heizung aus der Steuerung ablesen.\n2. Häufiges Takten (über ca. 6×/Stunde) notieren.\n3. Auffällige Muster dokumentieren und Einstellungen prüfen."
     },
     {
       "slug": "heizung-taktung-verbrauch-analysieren",
@@ -877,7 +945,8 @@
       "repeat_months": [
         1
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Schalthäufigkeit und Laufzeiten über mehrere Tage aufzeichnen.\n2. Verbrauch mit dem Vorjahr vergleichen.\n3. Bei starkem Takten Ursache prüfen (Überdimensionierung, Heizkurve)."
     },
     {
       "slug": "heizung-volle-leistung-pruefen",
@@ -889,7 +958,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         11
-      ]
+      ],
+      "guide": "1. Pumpenleistung und Vorlauftemperatur an der Steuerung prüfen.\n2. Kesseltemperatur und Einstellungen kontrollieren.\n3. Parameter bei Bedarf anpassen und Verbrauch beobachten."
     },
     {
       "slug": "heizung-winterbetrieb-vorbereiten",
@@ -901,7 +971,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         9
-      ]
+      ],
+      "guide": "1. Jahresinspektion durch Fachbetrieb vereinbaren bzw. durchführen lassen.\n2. Düsen, Brenner, Wärmetauscher und Pumpe prüfen lassen.\n3. Anlagendruck und Sicherheitsventile kontrollieren."
     },
     {
       "slug": "heizungseffizienz-nach-winter",
@@ -913,7 +984,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         3
-      ]
+      ],
+      "guide": "1. Heizkurve und Vorlauftemperatur anhand des Winterverbrauchs prüfen.\n2. Pumpenstufe und Nachtabsenkung kontrollieren.\n3. Einstellungen optimieren und dokumentieren."
     },
     {
       "slug": "heizungswasser-ph-messen",
@@ -925,7 +997,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         12
-      ]
+      ],
+      "guide": "1. Wasserprobe aus dem Heizungssystem entnehmen (Fachbetrieb oder Testset).\n2. pH-Wert messen und dokumentieren (optimal 8,2–9,5).\n3. Bei Abweichung Aufbereitung durch Fachbetrieb veranlassen."
     },
     {
       "slug": "herbstlaub-entfernen",
@@ -937,7 +1010,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         10
-      ]
+      ],
+      "guide": "1. Laub regelmäßig von Rasen und Wegen rechen.\n2. Nasses Laub nicht liegen lassen, um Pilze und Faulstellen zu vermeiden.\n3. Laub kompostieren oder zur Annahmestelle bringen."
     },
     {
       "slug": "herbstschnitt-beginnen",
@@ -949,7 +1023,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         9
-      ]
+      ],
+      "guide": "1. Ab 1. Oktober erlaubte Hecken und Sträucher sichten.\n2. Starke Rückschnitte durchführen und Schnittgut abtransportieren.\n3. Nester und Wildtiere vorher kontrollieren."
     },
     {
       "slug": "holzfenster-nachlackieren",
@@ -961,7 +1036,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         7
-      ]
+      ],
+      "guide": "1. Holzfenster reinigen und trocknen lassen.\n2. Schadstellen leicht anschleifen, stauben und bei Bedarf grundieren.\n3. Wetterschutzfarbe bzw. Lasur dünn bei trockenem Wetter auftragen."
     },
     {
       "slug": "holzteile-ausbleichen",
@@ -973,7 +1049,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         8
-      ]
+      ],
+      "guide": "1. Terrassendielen, Zaunbretter und Carport-Holz auf Ausbleichen und Trockenrisse prüfen.\n2. Lose Splitter entfernen und Oberfläche reinigen.\n3. Holz vor dem Herbst nachölen oder lasieren."
     },
     {
       "slug": "insektenschutz-montieren",
@@ -985,7 +1062,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         5
-      ]
+      ],
+      "guide": "1. Insektenschutzgitter auf Risse und Defekte prüfen.\n2. Reißverschlüsse, Magnetverschlüsse und Rahmen reinigen und gangbar machen.\n3. Defekte Gitter reparieren oder ersetzen."
     },
     {
       "slug": "kaminofen-kamine-reinigen-lassen",
@@ -997,7 +1075,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         2
-      ]
+      ],
+      "guide": "1. Schornsteinfeger mit der Reinigung und Kehrung beauftragen.\n2. Ruß- und Teerablagerungen entfernen lassen.\n3. Prüfprotokoll und nächsten Termin notieren."
     },
     {
       "slug": "keller-feuchtigkeit-herbst",
@@ -1009,7 +1088,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         10
-      ]
+      ],
+      "guide": "1. Nach den ersten Herbstregen Kellerwände, Böden und Ecken auf Feuchtigkeit prüfen.\n2. Schimmelflecken dokumentieren und behandeln.\n3. Drainage, Abläufe und Lichtschächte kontrollieren."
     },
     {
       "slug": "kellerabdichtung-lichtschaechte",
@@ -1021,7 +1101,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         1
-      ]
+      ],
+      "guide": "1. Lichtschächte von Schnee, Eis und Laub befreien.\n2. Kellerabdichtung und Abläufe um die Schächte kontrollieren.\n3. Feuchtigkeitsspuren innen dokumentieren."
     },
     {
       "slug": "kellerfenster-lichtschaechte",
@@ -1033,7 +1114,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         10
-      ]
+      ],
+      "guide": "1. Kellerfenster auf undichte Dichtungen prüfen.\n2. Lichtschächte von Laub befreien und Abläufe reinigen.\n3. Beschädigte Dichtungen ersetzen."
     },
     {
       "slug": "kellerschaechte-wassereinbruch",
@@ -1045,7 +1127,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         11
-      ]
+      ],
+      "guide": "1. Schutzgitter und Abdeckungen reinigen.\n2. Abläufe in den Lichtschächten freihalten.\n3. Nach Regen auf Wassereinbruch kontrollieren."
     },
     {
       "slug": "klimaanlage-testlauf",
@@ -1057,7 +1140,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         5
-      ]
+      ],
+      "guide": "1. Filter der Klimaanlage reinigen.\n2. Kondensat-Ablauf auf Durchgängigkeit prüfen.\n3. Testlauf starten und Kühlleistung sowie Geräusche beobachten; Kältemittel beim Fachbetrieb prüfen lassen."
     },
     {
       "slug": "klimaanlage-warten",
@@ -1069,7 +1153,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         6
-      ]
+      ],
+      "guide": "1. Filter, Lamellen und Kondensatablauf reinigen.\n2. Geräte auf Geräusche und Dichtigkeit prüfen.\n3. Professionelle Wartung alle 1–2 Jahre durch Fachbetrieb einplanen."
     },
     {
       "slug": "kompost-mulchen-august",
@@ -1081,7 +1166,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         8
-      ]
+      ],
+      "guide": "1. Kompost umsetzen und reifen Kompost entnehmen.\n2. Beete damit mulchen (ca. 3–5 cm Schicht).\n3. Gut wässern, damit der Mulch wirkt."
     },
     {
       "slug": "kompost-umsetzen-beete-vorbereiten",
@@ -1093,7 +1179,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         3
-      ]
+      ],
+      "guide": "1. Kompost umschichten und Feuchtigkeit prüfen.\n2. Beete lockern, Unkraut entfernen und Kompost einarbeiten.\n3. Frühbeet aufstellen bzw. vorbereiten."
     },
     {
       "slug": "kuebelpflanzen-hereinholen",
@@ -1105,7 +1192,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         10
-      ]
+      ],
+      "guide": "1. Wettervorhersage prüfen und Kübelpflanzen vor Frostbeginn (unter 5 °C) einräumen.\n2. Pflanzen auf Schädlinge kontrollieren und Blätter reinigen.\n3. Frostfreien, hellen und gut belüfteten Winterplatz wählen; weniger gießen."
     },
     {
       "slug": "laubkompost-anlegen",
@@ -1117,7 +1205,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         11
-      ]
+      ],
+      "guide": "1. Geeigneten Platz für den Laubkompost wählen.\n2. Laub locker aufsetzen und bei Bedarf mit Rasenschnitt mischen.\n3. Feucht halten und im Frühjahr als Mulch verwenden."
     },
     {
       "slug": "leckage-grundcheck-herbst",
@@ -1130,7 +1219,8 @@
       "repeat_months": [
         10
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Alle Leckage-Sensoren an kritischen Stellen prüfen (Außenmauern, Keller, Garage, Waschküche).\n2. Batteriestatus und Funkverbindung in der App kontrollieren.\n3. Testalarm auslösen und Benachrichtigung prüfen."
     },
     {
       "slug": "leckage-sensoren-aussen",
@@ -1143,7 +1233,8 @@
       "repeat_months": [
         5
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Sensoren für Teich-Technikraum, Pool-Pumpenbereich und Gartenpumpen einsetzen bzw. aktivieren.\n2. Sensoren mit der Zentrale verbinden und testen.\n3. Feuchte Testfläche prüfen und Alarmierung einstellen."
     },
     {
       "slug": "leckage-sensoren-nach-frost",
@@ -1156,7 +1247,8 @@
       "repeat_months": [
         3
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Sensoren unter Spüle, an Waschmaschine, Heizung und im Keller auf Funktion prüfen.\n2. Batterien und Verbindung kontrollieren.\n3. Feuchte Stellen testen und Sensoren ggf. neu positionieren."
     },
     {
       "slug": "leckage-sensoren-wintervollcheck",
@@ -1169,7 +1261,8 @@
       "repeat_months": [
         11
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Alle Leckage-Sensoren auf Batteriestatus und Verbindung prüfen.\n2. Kritische Stellen (Technikraum, unter Spüle, Waschmaschine, Keller) gezielt kontrollieren.\n3. Testalarm auslösen und Alarmkette prüfen."
     },
     {
       "slug": "markisen-sonnenschutz",
@@ -1181,7 +1274,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         6
-      ]
+      ],
+      "guide": "1. Markisentuch auf Risse, Flecken und Verschmutzung prüfen und reinigen.\n2. Motor, Kurbel und Aufhängung testen.\n3. Gelenke ölen und Schrauben nachziehen."
     },
     {
       "slug": "notfallnummern-aktualisieren",
@@ -1193,7 +1287,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         1
-      ]
+      ],
+      "guide": "1. Liste mit Heizungsdienst, Klempner, Elektrik, Hausarzt und Notrufnummern prüfen.\n2. Geänderte Nummern ergänzen.\n3. Liste gut sichtbar aufhängen und digital ablegen."
     },
     {
       "slug": "notstrom-taschenlampen",
@@ -1205,7 +1300,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         10
-      ]
+      ],
+      "guide": "1. Taschenlampen, Powerbanks und Ersatzbatterien prüfen und laden.\n2. Funktion testen und Standort festlegen.\n3. Bei Bedarf Batterien nachkaufen."
     },
     {
       "slug": "obstbaeume-ausduennen",
@@ -1217,7 +1313,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         6
-      ]
+      ],
+      "guide": "1. Überschüssige Früchte von dicht tragenden Bäumen entfernen.\n2. Abstand zwischen Früchten etwa handbreit einhalten.\n3. Früchte kompostieren oder entsorgen."
     },
     {
       "slug": "obstbaeume-schaedlinge-juli",
@@ -1229,7 +1326,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         7
-      ]
+      ],
+      "guide": "1. Blätter und Früchte auf Pilzbefall, Feuerbrand und Blattläuse kontrollieren.\n2. Befallene Pflanzenteile entfernen und entsorgen.\n3. Bei starkem Befall Fachbetrieb oder Pflanzenschutzberatung kontaktieren."
     },
     {
       "slug": "obstbaeume-schnitt-februar",
@@ -1241,7 +1339,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         2
-      ]
+      ],
+      "guide": "1. Vor dem 1. März Obstbäume und Sträucher schneiden (letzter Termin vor dem Schnittverbot).\n2. Totholz, sich kreuzende Äste und überzählige Triebe entfernen.\n3. Schnittwerkzeug desinfizieren und Schnittgut abfahren."
     },
     {
       "slug": "pflanzenschnitt-abschliessen",
@@ -1253,7 +1352,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         11
-      ]
+      ],
+      "guide": "1. Laub und abgestorbene Stängel im Beet entfernen.\n2. Fruchtstände für Vögel stehen lassen.\n3. Boden mit Laub mulchen bzw. Kompost aufbringen."
     },
     {
       "slug": "pool-technikraum-ueberwachen",
@@ -1266,7 +1366,8 @@
       "repeat_months": [
         6
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Leckage-Sensor im Pool-Technikraum auf Funktion prüfen.\n2. Pumpdichtungen und Verbindungsmuffen auf Feuchtigkeit kontrollieren.\n3. Batterie und Verbindung des Sensors prüfen."
     },
     {
       "slug": "pool-vorbereiten-befuellen",
@@ -1278,7 +1379,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         5
-      ]
+      ],
+      "guide": "1. Pool reinigen und Wasserchemie einstellen (pH 7,0–7,4, Chlor).\n2. Pumpe und Filter warten und auf Dichtigkeit prüfen.\n3. Winterabdeckung reinigen und Pool langsam befüllen."
     },
     {
       "slug": "pool-wasserchemie",
@@ -1290,7 +1392,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         6
-      ]
+      ],
+      "guide": "1. pH-Wert (7,0–7,4) und freies Chlor (0,3–0,6 mg/l) wöchentlich messen.\n2. Werte mit Teststreifen oder Photometer dokumentieren.\n3. Bei Bedarf Chemikalien dosieren und Algenmittel einsetzen."
     },
     {
       "slug": "pool-winterfest",
@@ -1302,7 +1405,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         9
-      ]
+      ],
+      "guide": "1. Wasserchemie anpassen und Wasserstand auf Winterniveau senken.\n2. Pumpe, Filter und Leitungen entleeren.\n3. Winterabdeckung montieren und Pool sichern."
     },
     {
       "slug": "pv-batteriespeicher-inbetriebnahme",
@@ -1315,7 +1419,8 @@
       "repeat_months": [
         2
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Speicher aus dem Wintermodus aufwecken und Ladezustand prüfen.\n2. Zelldrift in der Monitoring-App kontrollieren.\n3. Einbindung ins Smart-Home-System testen und Einstellungen prüfen."
     },
     {
       "slug": "pv-eigenverbrauch-warmepumpe-eauto",
@@ -1328,7 +1433,8 @@
       "repeat_months": [
         4
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. PV-Überschusswerte prüfen und Verbraucher-Zeitpläne anpassen.\n2. Wärmepumpe, Heizstab und E-Auto-Ladung mit der Überschusssteuerung koppeln.\n3. Testweise Verbraucher bei Überschuss einschalten und Funktion kontrollieren."
     },
     {
       "slug": "pv-herbstmodus",
@@ -1341,7 +1447,8 @@
       "repeat_months": [
         9
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Erwarteten Solarertrag für Herbst prüfen.\n2. Prioritäten der Überschusssteuerung anpassen: Warmwasser und Batterieladung vor E-Auto.\n3. Einstellungen speichern und über einige Tage beobachten."
     },
     {
       "slug": "pv-hochsommer-ertrag",
@@ -1354,7 +1461,8 @@
       "repeat_months": [
         7
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Erzeugung und Verbrauch in der Monitoring-App prüfen.\n2. Verbraucher wie Batterie, Warmwasser und Waschmaschine in die Mittagsstunden legen.\n3. Überschusssteuerung testen und Parameter optimieren."
     },
     {
       "slug": "pv-jahres-halbzeit",
@@ -1367,7 +1475,8 @@
       "repeat_months": [
         8
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Ertrag mit dem Vorjahreswert vergleichen.\n2. Verschmutzungsgrad der Module sichtbar prüfen.\n3. Reinigungstermin vor dem Herbst einplanen."
     },
     {
       "slug": "pv-sommermodus-eigenverbrauch",
@@ -1380,7 +1489,8 @@
       "repeat_months": [
         6
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Zeitpläne für Waschmaschine, Spülmaschine und E-Auto auf Mittagsstunden legen.\n2. Überschusssteuerung aktivieren und prüfen.\n3. Eigenverbrauchsquote in der App verfolgen."
     },
     {
       "slug": "pv-speicher-winterschlaf",
@@ -1393,7 +1503,8 @@
       "repeat_months": [
         12
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Temperatur im Batterieraum und Akku prüfen.\n2. Bei dauerhaft unter 5 °C Wintermodus bzw. Tiefentladeschutz in der Steuerung einstellen.\n3. Monitoring auf Warnmeldungen prüfen."
     },
     {
       "slug": "pv-statistik-mai",
@@ -1406,7 +1517,8 @@
       "repeat_months": [
         5
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Ertrags- und Eigenverbrauchsstatistik für Mai auswerten.\n2. Eigenverbrauchsquote mit dem Vorjahr vergleichen.\n3. Weitere Verbraucher (E-Auto, Warmwasserspeicher) für Überschuss prüfen."
     },
     {
       "slug": "pv-ueberschusssteuerung-aktivieren",
@@ -1419,7 +1531,8 @@
       "repeat_months": [
         3
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Steuerung konfigurieren und mit Wärmepumpe/Heizstab verbinden.\n2. Testlauf starten, sobald Überschuss vorhanden ist.\n3. Schwellwerte und Laufzeiten kontrollieren und bei Bedarf anpassen."
     },
     {
       "slug": "pv-ueberschusssteuerung-vorbereiten",
@@ -1432,7 +1545,8 @@
       "repeat_months": [
         2
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Wechselrichter- und Verbraucherdaten prüfen.\n2. Überschusssteuerung für Heizstab oder Wärmepumpe konfigurieren.\n3. Verbindung testen und Schwellwerte dokumentieren."
     },
     {
       "slug": "rasen-herbstduenger",
@@ -1444,7 +1558,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         9
-      ]
+      ],
+      "guide": "1. Kaliumbetonten Herbstdünger nach Herstellerangabe ausbringen.\n2. Bei trockenem Rasen vorher wässern.\n3. Nicht nach dem letzten Schnitt bzw. bei Frost düngen."
     },
     {
       "slug": "rasen-letztes-maeen",
@@ -1456,7 +1571,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         10
-      ]
+      ],
+      "guide": "1. Rasen auf ca. 5–6 cm Schnitthöhe mähen.\n2. Schnittgut abtragen.\n3. Rasenmäher anschließend für die Winterlagerung reinigen."
     },
     {
       "slug": "rasen-sommerduenger",
@@ -1468,7 +1584,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         8
-      ]
+      ],
+      "guide": "1. Stickstoffarmen Sommerdünger nach Herstellerangabe ausbringen.\n2. Vorher mähen und Rasen bei Trockenheit wässern.\n3. Keinen Herbstdünger verwenden (früher im Jahr)."
     },
     {
       "slug": "rasen-trockenheit-waessern",
@@ -1481,7 +1598,8 @@
       "repeat_months": [
         6,
         7
-      ]
+      ],
+      "guide": "1. Morgens oder abends wässern, nicht in der Mittagshitze.\n2. Tief und selten wässern (15–20 l/m² pro Woche) für tiefe Wurzeln.\n3. Staunässe und Verdunstungsverluste vermeiden."
     },
     {
       "slug": "rasen-vertikutieren-duengen-jahr",
@@ -1493,7 +1611,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         4
-      ]
+      ],
+      "guide": "1. Nach Frostende bei Bodentemperatur über 10 °C vertikutieren.\n2. Vertikutiergut abtragen und Rasen lüften.\n3. Frühjahrsdünger (stickstoffbetont) ausbringen und bei Bedarf nachsäen."
     },
     {
       "slug": "rasenbewaesserung-testen",
@@ -1505,7 +1624,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         4
-      ]
+      ],
+      "guide": "1. Leitungen auf Frostschäden prüfen und Wasserzufuhr öffnen.\n2. Zeitschaltuhr und Sprinkler kalibrieren.\n3. Testlauf starten und Beregnungsbild sowie Wasserverbrauch prüfen."
     },
     {
       "slug": "rasenmaeher-warten",
@@ -1517,7 +1637,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         2
-      ]
+      ],
+      "guide": "1. Motoröl nach Herstellerangabe wechseln.\n2. Messer schärfen oder tauschen und Balancierung prüfen.\n3. Luftfilter und Zündkerze kontrollieren und bei Bedarf ersetzen."
     },
     {
       "slug": "rasenpflege-vorbereiten",
@@ -1529,7 +1650,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         3
-      ]
+      ],
+      "guide": "1. Bei Bodentemperatur über 8 °C Rasen vertikutieren.\n2. Moos bekämpfen und Fläche belüften (aerifizieren).\n3. Kahle Stellen nachsäen und wässern."
     },
     {
       "slug": "rauchmelder-jahrestest",
@@ -1541,7 +1663,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         12
-      ]
+      ],
+      "guide": "1. Testtaste jedes Rauchmelders drücken und Alarmsignal prüfen.\n2. Batterien nach Herstellerangabe wechseln (mindestens alle 12 Monate).\n3. Melder reinigen und Testdatum notieren."
     },
     {
       "slug": "rauchmelder-monatstest",
@@ -1564,7 +1687,8 @@
         10,
         11,
         12
-      ]
+      ],
+      "guide": "1. Testtaste mindestens 3 Sekunden drücken.\n2. Lauter Alarmton und LED-Anzeige prüfen.\n3. Fehlerhafte Melder dokumentieren und Batterie/Melder prüfen."
     },
     {
       "slug": "regenrinnen-eisbildung",
@@ -1576,7 +1700,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         1
-      ]
+      ],
+      "guide": "1. Regenrinnen und Fallrohre auf Eiszapfen und Verstopfungen prüfen.\n2. Eis vorsichtig entfernen, nicht mit scharfen Werkzeugen hebeln.\n3. Abfluss nach dem Tauwetter kontrollieren."
     },
     {
       "slug": "regenrinnen-reinigen-reparieren",
@@ -1588,7 +1713,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         3
-      ]
+      ],
+      "guide": "1. Rinnen und Fallrohre von Laub und Schmutz befreien.\n2. Gefälle und Ablauf prüfen, Undichtigkeiten lokalisieren.\n3. Beschädigte Rinnen oder Halterungen reparieren lassen."
     },
     {
       "slug": "regenrinnen-sommerverstopfung",
@@ -1600,7 +1726,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         8
-      ]
+      ],
+      "guide": "1. Dachrinnen auf Pollen, Blätter und Vogelkot prüfen.\n2. Verstopfungen entfernen und Fallrohre durchspülen.\n3. Vor der Herbstregenzeit alles auf freien Ablauf kontrollieren."
     },
     {
       "slug": "regentonnen-reinigen",
@@ -1612,7 +1739,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         4
-      ]
+      ],
+      "guide": "1. Regentonnen leeren und innen reinigen.\n2. Deckel und Siebe auf Mückenschutz prüfen.\n3. Tonnen standsicher aufstellen und Zulauf prüfen."
     },
     {
       "slug": "renovierungsjahresplanung",
@@ -1624,7 +1752,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         12
-      ]
+      ],
+      "guide": "1. Größere Vorhaben (Dach, Fassade, Heizung, Bad) sammeln und priorisieren.\n2. Budget und Förderprogramme prüfen.\n3. Handwerker frühzeitig anfragen und Termine notieren."
     },
     {
       "slug": "rollladenkasten-waermebruecken",
@@ -1636,7 +1765,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         3
-      ]
+      ],
+      "guide": "1. Rollladenkästen auf kalte Stellen, Zugluft und Feuchtespuren prüfen.\n2. Dämmmaterial auf Beschädigung kontrollieren.\n3. Schadhafte Dämmung erneuern lassen und Wärmebrücken schließen."
     },
     {
       "slug": "rolllaeden-warten",
@@ -1648,7 +1778,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         5
-      ]
+      ],
+      "guide": "1. Führungsschienen reinigen und leicht ölen.\n2. Gurte, Wellen und Motoren auf Verschleiß prüfen.\n3. Rollläden mehrfach hoch- und runterlassen und Rasten testen."
     },
     {
       "slug": "rosen-schuetzen",
@@ -1660,7 +1791,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         11
-      ]
+      ],
+      "guide": "1. Rosen vor den ersten Frösten mit Reisig, Vlies oder Kokosmatten schützen.\n2. Veredelungsstelle mit Stammschutz abdecken.\n3. Boden um die Pflanzen mulchen."
     },
     {
       "slug": "saatgut-anzuchterde",
@@ -1672,7 +1804,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         2
-      ]
+      ],
+      "guide": "1. Saatgut für Tomaten, Paprika und andere Frühkulturen auswählen.\n2. Anzuchterde und Töpfe besorgen.\n3. Aussaat ab Februar innen auf der Fensterbank planen."
     },
     {
       "slug": "schaedlinge-pflanzen-kontrolle",
@@ -1684,7 +1817,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         6
-      ]
+      ],
+      "guide": "1. Blattunterseiten und Triebe auf Blattläuse, Spinnmilben und Fraßspuren prüfen.\n2. Bei geringem Befall mit Neem-Öl oder Seifenlösung behandeln.\n3. Bei starkem Befall Pflanze isolieren und ggf. Fachberatung einholen."
     },
     {
       "slug": "schneeraeumung-organisieren",
@@ -1696,7 +1830,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         12
-      ]
+      ],
+      "guide": "1. Räumpflicht und Gehwege prüfen.\n2. Winterdienst beauftragen oder Räumplan mit Nachbarn klären.\n3. Räumgeräte und Streumittel bereitstellen."
     },
     {
       "slug": "sicherheitskameras-alarmsensoren-test",
@@ -1709,7 +1844,8 @@
       "repeat_months": [
         8
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Kameras und Alarmsensoren auf Funktion prüfen.\n2. Benachrichtigungen in der App testen und Empfänger prüfen.\n3. Netzwerkempfang und Sichtfelder kontrollieren."
     },
     {
       "slug": "sichtschutz-zaeune",
@@ -1721,7 +1857,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         4
-      ]
+      ],
+      "guide": "1. Zaunpfosten auf Fäulnis und Standfestigkeit prüfen.\n2. Lockere Verbindungen nachziehen.\n3. Holz bei Bedarf behandeln bzw. morsches Holz ersetzen."
     },
     {
       "slug": "siphons-abfluesse-geruch",
@@ -1733,7 +1870,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         1
-      ]
+      ],
+      "guide": "1. Selten genutzte Abflüsse (Keller, Zweit-WC) mit Wasser befüllen.\n2. Siphon öffnen, reinigen und auf Dichtigkeit prüfen.\n3. Bei anhaltendem Geruch Ablauf und Belüftung kontrollieren."
     },
     {
       "slug": "smarthome-firmware-updates",
@@ -1746,7 +1884,8 @@
       "repeat_months": [
         1
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Verfügbare Firmware-Updates für die Zentrale prüfen.\n2. Updates nacheinander installieren und Neustart abwarten.\n3. Update-Log prüfen und Funktionstest der Geräte durchführen."
     },
     {
       "slug": "smarthome-jahresupdate-backup",
@@ -1759,7 +1898,8 @@
       "repeat_months": [
         12
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Firmware aller Smart-Home-Geräte aktualisieren.\n2. Backup der Systemkonfiguration erstellen und extern ablegen.\n3. Nach dem Update Gerätefunktionen und Automationen testen."
     },
     {
       "slug": "smarthome-urlaubsmodus",
@@ -1772,7 +1912,8 @@
       "repeat_months": [
         7
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Urlaubsmodus in der Smart-Home-App aktivieren.\n2. Licht und Rollläden per Zufallszeitplan steuern.\n3. Türen, Fenster und Bewegungsmelder aus der Ferne überwachen und Benachrichtigungen testen."
     },
     {
       "slug": "solarmodule-reinigen",
@@ -1785,7 +1926,8 @@
       "repeat_months": [
         4,
         8
-      ]
+      ],
+      "guide": "1. Module bei bedecktem Himmel oder früh morgens mit warmem Wasser und weichem Besen reinigen.\n2. Keinen Hochdruckreiniger und keine scharfen Mittel verwenden.\n3. Sichtprüfung auf Verschmutzung und Schäden durchführen."
     },
     {
       "slug": "steckdosen-aussenbereich",
@@ -1797,7 +1939,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         5
-      ]
+      ],
+      "guide": "1. Außensteckdosen auf Feuchtigkeitsschäden und Risse prüfen.\n2. Dichtungen und Schutzabdeckungen kontrollieren.\n3. Defekte Steckdosen durch Elektrofachbetrieb ersetzen lassen."
     },
     {
       "slug": "streusand-salz-auffuellen",
@@ -1809,7 +1952,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         1
-      ]
+      ],
+      "guide": "1. Vorräte an Streusalz und Streusand prüfen.\n2. Behälter auffüllen und griffbereit an Wegen und Einfahrt aufstellen.\n3. Salz sparsam dosieren (max. ca. 20 g/m²)."
     },
     {
       "slug": "teich-inbetriebnahme",
@@ -1821,7 +1965,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         5
-      ]
+      ],
+      "guide": "1. Pumpen, Filterbecken und UV-Klärer reinigen.\n2. Winterstopfen entfernen und Anlage langsam befüllen.\n3. Funktion und Dichtigkeit prüfen."
     },
     {
       "slug": "teich-pool-hochsommer",
@@ -1833,7 +1978,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         8
-      ]
+      ],
+      "guide": "1. Algenbildung durch Hitzestau kontrollieren.\n2. pH-Wert und Chlorgehalt prüfen.\n3. Bei Bedarf Wasser nachfüllen, Belüftung verbessern und Algenmittel dosieren."
     },
     {
       "slug": "terrasse-wege-reinigen",
@@ -1845,7 +1991,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         3
-      ]
+      ],
+      "guide": "1. Terrasse und Wege mit Hochdruckreiniger von Moos und Algen befreien.\n2. Fugen auf Schäden prüfen.\n3. Nach dem Reinigen ausreichend trocknen lassen."
     },
     {
       "slug": "terrassendielen-behandeln",
@@ -1857,7 +2004,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         6
-      ]
+      ],
+      "guide": "1. Terrassendielen reinigen und trocknen lassen.\n2. Holz auf Risse und Splitter prüfen.\n3. Bei trockenem Wetter ölen oder lasieren."
     },
     {
       "slug": "thermostate-ventile-kontrollieren",
@@ -1869,7 +2017,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         1
-      ]
+      ],
+      "guide": "1. Thermostatventile an allen Heizkörpern auf freien Gang prüfen.\n2. Ventilstift bei Blockierung vorsichtig lösen (nicht mit Gewalt).\n3. Einstellungen auf die Saison abstimmen."
     },
     {
       "slug": "thermostatventile-wintermodus",
@@ -1881,7 +2030,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         9
-      ]
+      ],
+      "guide": "1. Heizkurve an der Heizungssteuerung prüfen und anpassen.\n2. Nachtabsenkung aktivieren (spart 5–15 % Heizenergie).\n3. Thermostatventile in allen Räumen auf Winterbetrieb stellen."
     },
     {
       "slug": "tuerscharniere-oelen",
@@ -1893,7 +2043,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         3
-      ]
+      ],
+      "guide": "1. Türscharniere und Schlosszylinder von Staub befreien.\n2. Scharniere mit Öl, Schlosszylinder mit Graphit- oder Silikonspray behandeln.\n3. Türen mehrfach bewegen und Schließverhalten prüfen."
     },
     {
       "slug": "unkraut-vor-samenbildung",
@@ -1906,7 +2057,8 @@
       "repeat_months": [
         5,
         6
-      ]
+      ],
+      "guide": "1. Unkraut vor der Blüte bzw. Samenbildung stechen oder abstechen.\n2. Besonders Wegerich und Löwenzahn gründlich mit der Wurzel entfernen.\n3. Wurzelreste vollständig entfernen und Fläche mulchen."
     },
     {
       "slug": "warmwasser-temperatur-legionellen",
@@ -1918,7 +2070,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         1
-      ]
+      ],
+      "guide": "1. Warmwassertemperatur am Speicher ablesen.\n2. Mindestens 60 °C einstellen (gesetzliche Anforderung gegen Legionellen).\n3. Temperatur nach einigen Stunden erneut kontrollieren."
     },
     {
       "slug": "warmwasserbereiter-winterbetrieb",
@@ -1930,19 +2083,23 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         10
-      ]
+      ],
+      "guide": "1. Warmwasservorhaltezeit an den Winterbedarf anpassen.\n2. Legionellenschutzprogramm prüfen bzw. aktivieren.\n3. Temperatur und Verbrauch dokumentieren."
     },
     {
       "slug": "wasserfilter-hausanlage",
-      "title": "Wasserfilter der Hausanlage prüfen / tauschen",
-      "description": "Hausfilter (z. B. Partikelfilter) alle 6–12 Monate wechseln.",
+      "title": "Wasserfilter wechseln (Hausanlage)",
+      "description": "Partikel- bzw. Enthärtungs-/Aktivkohlefilter alle 6–12 Monate wechseln – Wasser vorher abstellen.",
       "area": "technik",
       "category": "wasser",
-      "priority": "low",
+      "priority": "normal",
       "schedule_type": "annual_repeat",
       "repeat_months": [
-        5
-      ]
+        5,
+        11
+      ],
+      "estimated_minutes": 25,
+      "guide": "1. Hauswasserzufuhr am Hauptabsperrventil schließen und Filtertyp bzw. Wechselintervall prüfen.\n2. Druck über einen Wasserhahn oder ein Entlastungsventil abbauen; Eimer und Handtuch unter die Filtereinheit legen.\n3. Filtergehäuse mit dem passenden Schlüssel öffnen, alte Patrone entnehmen und Gehäuse sowie Dichtung reinigen.\n4. Neue Patrone einsetzen, Dichtung prüfen und Gehäuse handfest verschließen.\n5. Wasserzufuhr langsam öffnen, auf Dichtigkeit prüfen, kurz Wasser laufen lassen und Wechseldatum notieren."
     },
     {
       "slug": "wasserleitungen-frost-undichtigkeit",
@@ -1954,7 +2111,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         3
-      ]
+      ],
+      "guide": "1. Alle sichtbaren Wasserleitungen besonders in Außenwänden und unbeheizten Räumen prüfen.\n2. Auf Feuchtigkeit, Tropfen und Druckabfall achten.\n3. Bei Verdacht Wasser abstellen und Fachbetrieb rufen."
     },
     {
       "slug": "wasserrechnung-pruefen",
@@ -1966,7 +2124,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         12
-      ]
+      ],
+      "guide": "1. Ablesewert mit der Jahresrechnung vergleichen.\n2. Abschlag und Verbrauch mit dem Vorjahr prüfen.\n3. Bei Abweichungen Nachzahlung einplanen oder Abschlag anpassen."
     },
     {
       "slug": "wasserrohre-frostschaden",
@@ -1978,7 +2137,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         2
-      ]
+      ],
+      "guide": "1. Wasserrohre in Garage, Keller und Außenwänden auf Feuchtigkeit und Druckverlust prüfen.\n2. Frostgefährdete Leitungen dämmen oder begleitheizen.\n3. Schäden sofort beheben lassen und Wasser ggf. abstellen."
     },
     {
       "slug": "wasserverbrauch-jahresreport",
@@ -1991,7 +2151,8 @@
       "repeat_months": [
         12
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Monatswerte des Wasserverbrauchs zusammenstellen.\n2. Auffällige Tagesverbräuche und Spitzen markieren.\n3. Einsparpotenziale ableiten und notieren."
     },
     {
       "slug": "wasserverbrauch-jahresvergleich",
@@ -2004,7 +2165,8 @@
       "repeat_months": [
         2
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Monats- und Jahresverbrauch mit dem Vorjahr vergleichen.\n2. Auffällige Abweichungen auf Lecks oder defekte Geräte prüfen.\n3. Ergebnis dokumentieren."
     },
     {
       "slug": "wasserverbrauch-monatsauswertung",
@@ -2017,7 +2179,8 @@
       "repeat_months": [
         1
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Monatsverbrauch ablesen und notieren.\n2. Nach ungewöhnlichen Spitzen suchen (Lecks, Außenzapfhahn, Spülkasten).\n3. Zählerstand bei Verdacht nachkontrollieren."
     },
     {
       "slug": "wasserverbrauch-sommer",
@@ -2030,7 +2193,8 @@
       "repeat_months": [
         9
       ],
-      "source": "tip"
+      "source": "tip",
+      "guide": "1. Sommerverbrauch mit Wintermonaten vergleichen.\n2. Garten- und Poolbewässerung als Ursache prüfen.\n3. Einsparpotenziale für die nächste Saison notieren."
     },
     {
       "slug": "weihnachtsbeleuchtung-sicher",
@@ -2042,7 +2206,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         12
-      ]
+      ],
+      "guide": "1. Lichterketten auf Kabelbeschädigungen prüfen (nur geprüfte LEDs verwenden).\n2. Verbindungen im Freien wetterfest mit Schutzkappen sichern.\n3. Zeitschalter einsetzen und Kabel vor Stolperfallen sichern."
     },
     {
       "slug": "winterdienstmaterial",
@@ -2054,7 +2219,8 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         11
-      ]
+      ],
+      "guide": "1. Streusalz, Schneeschieber und Sandstreuer prüfen.\n2. Fehlendes Material rechtzeitig und günstig nachkaufen.\n3. Werkzeuge gut erreichbar im Eingangsbereich lagern."
     },
     {
       "slug": "zwiebelpflanzen-setzen",
@@ -2066,7 +2232,36 @@
       "schedule_type": "annual_repeat",
       "repeat_months": [
         10
-      ]
+      ],
+      "guide": "1. Zwiebeln von Tulpen, Narzissen und Krokussen besorgen.\n2. Bei Bodentemperatur unter 10 °C (Oktober–November) einsetzen.\n3. Richtige Pflanztiefe beachten und gut angießen."
+    },
+    {
+      "slug": "auto-oelwechsel",
+      "title": "Motoröl und Ölfilter wechseln",
+      "description": "Jährlich bzw. nach Hersteller-/Kilometerintervall: Motoröl und Ölfilter wechseln, Dichtigkeit und Ölstand prüfen.",
+      "guide": "1. Fahrzeug auf ebene Fläche stellen, Motor kurz warmfahren und danach abstellen.\n2. Ölwanne unter die Ablassschraube stellen, Schraube lösen und Altöl vollständig in einen Auffangbehälter ablassen.\n3. Ölfilter mit Filterzange abnehmen, Dichtfläche reinigen, neuen Filter leicht ölen und handfest ansetzen.\n4. Ablassschraube mit neuer Dichtung nach Hersteller-Drehmoment einsetzen und Motoröl in der vorgeschriebenen Spezifikation und Menge einfüllen.\n5. Ölmessstab prüfen, Motor starten, auf Lecks kontrollieren und Ölstand nach einigen Minuten erneut ablesen; Service-Intervall zurücksetzen.\n6. Altöl und alten Filter bei einer Annahmestelle bzw. dem Wertstoffhof abgeben.",
+      "area": "auto",
+      "category": "kfz",
+      "priority": "normal",
+      "schedule_type": "annual_repeat",
+      "repeat_months": [
+        4
+      ],
+      "estimated_minutes": 60
+    },
+    {
+      "slug": "auto-batterie-winter-check",
+      "title": "Batterie im Winter mit Multimeter testen",
+      "description": "Zu Beginn der kalten Jahreszeit die Ruhespannung mit dem Multimeter messen, bei Bedarf nachladen und nachmessen.",
+      "guide": "1. Motor abstellen und mindestens 2 Stunden stehen lassen, damit sich die Ruhespannung einstellt.\n2. Multimeter auf Gleichspannung (DC 20 V) stellen: rote Messspitze an Plus, schwarze an Minus.\n3. Ruhespannung ablesen: 12,6–12,8 V = voll; 12,4–12,5 V = etwa halb voll (nachladen); unter 12,4 V = laden.\n4. Batterie mit geeignetem Ladegerät laden und nach dem Laden bzw. nach 24 Stunden Ruhe erneut messen (nachmessen).\n5. Bleibt die Spannung unter 12,4 V oder bricht sie beim Starten stark ein, Batterie beim Fachbetrieb prüfen und ggf. tauschen.\n6. Pole reinigen, Klemmen fest anziehen und Messwerte notieren.",
+      "area": "auto",
+      "category": "kfz",
+      "priority": "high",
+      "schedule_type": "annual_repeat",
+      "repeat_months": [
+        11
+      ],
+      "estimated_minutes": 15
     }
   ]
 }

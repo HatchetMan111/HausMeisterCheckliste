@@ -48,6 +48,7 @@ export const AREA_ICONS = {
   technik: "⚙️",
   garten: "🌿",
   sicherheit: "🛡️",
+  auto: "🚗",
 };
 
 export const PRIORITY_LABELS = {
