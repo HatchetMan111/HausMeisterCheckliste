@@ -1,5 +1,7 @@
 # Hausmeister
 
+> **English:** Self-hosted maintenance and task planner for house and garden — recurring tasks by month, interval or date, history, offline PWA, backups and email summaries.
+
 Lokaler, kalenderbasierter Wartungs- und Aufgabenplaner für Haus & Hof.
 Präventive Planung statt Sensorik: Aufgaben nach Monatsfenstern, festen Monaten,
 Tages-Intervallen oder Einzelterminen – inkl. Verlauf, Offline-Fähigkeit,
@@ -575,3 +577,7 @@ inaktiv), Statistik-Ansichten, sensordatenbasierte/prädiktive Erweiterungen.
 ## Lizenz
 
 MIT – siehe [LICENSE](LICENSE).
+
+---
+
+**Weitere Projekte:** [Self-Hosted on Proxmox – Index](https://github.com/HatchetMan111/selfhosted-on-proxmox)
