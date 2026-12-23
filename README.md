@@ -2,6 +2,10 @@
 
 > **English:** Self-hosted maintenance and task planner for house and garden — recurring tasks by month, interval or date, history, offline PWA, backups and email summaries.
 
+<p align="center">
+  <img src="docs/media/preview.png" alt="Hausmeister preview: maintenance overview with urgent tasks for house and garden" width="860">
+</p>
+
 Lokaler, kalenderbasierter Wartungs- und Aufgabenplaner für Haus & Hof.
 Präventive Planung statt Sensorik: Aufgaben nach Monatsfenstern, festen Monaten,
 Tages-Intervallen oder Einzelterminen – inkl. Verlauf, Offline-Fähigkeit,
